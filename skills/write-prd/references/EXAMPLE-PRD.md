@@ -188,6 +188,8 @@ The request endpoint creates a hashed token row and queues an email through `Not
 | R-1 | Reset emails land in spam | Med | High | Send from the existing verified domain [code]; check with seed inboxes before launch | Rani |
 | R-2 | Abuse to flood someone's inbox | Low | Med | Rate limits in FR-002 | TBD |
 
+**Failure states:** N/A: no money moves and no bulk output.
+
 ## 15. Implementation Plan
 
 ### Phase 1: Reset MVP
@@ -222,7 +224,7 @@ The request endpoint creates a hashed token row and queues an email through `Not
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1 | 2026-11-27 | Initial draft |
+| 0.1 | 2026-11-27 | Initial draft. Audits: 31 tags, 9 inputs, 9 order lines checked; 0 open. |
 
 ---
 
@@ -268,6 +270,7 @@ The request endpoint creates a hashed token row and queues an email through `Not
   - [ ] **Given** two notes with the same creation time, **when** I request `sort=oldest`, **then** they are ordered by id ascending, identically on every page.
   - [ ] **Given** `sort=unknown`, **when** I request the list, **then** the response is 422.
   - [ ] **Given** no `sort` parameter, **when** I request the list, **then** the order is unchanged (newest first).
+  - [ ] **Given** another user's session, **when** it requests `sort=oldest`, **then** the response equals the one characterization test CT-1 records for today's list endpoint, which contains none of my notes.
 - **Requirements:** none (Micro)
 
 ## 10. Technical Considerations
@@ -296,7 +299,7 @@ The request endpoint creates a hashed token row and queues an email through `Not
 
 - **Stories:** US-001
 - **Steps:**
-  1. Add the sort value, ordering, and request specs. (US-001)
+  1. Record CT-1 (another user's list response today), then add the sort value, ordering, and request specs. (US-001)
 - **Exit criteria:** All US-001 criteria pass in CI [code].
 
 ## 17. Open Questions
@@ -309,4 +312,4 @@ The request endpoint creates a hashed token row and queues an email through `Not
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1 | 2026-11-27 | Initial draft |
+| 0.1 | 2026-11-27 | Initial draft. Audits: 9 tags, 2 inputs, 6 order lines checked; 0 open. |

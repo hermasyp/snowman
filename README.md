@@ -35,13 +35,13 @@ Most PRD prompts produce a wall of nice-sounding text. `write-prd` produces a do
 |---|---|
 | 🎯 **Measurable goals** | Every goal has a metric, baseline, target, method, and timeframe. "Fast" and "intuitive" are rewritten as numbers. |
 | 🧱 **Clear boundaries** | Explicit non-goals, plus ✅ Always / ⚠️ Ask first / 🚫 Never rules for the agent that implements the PRD. |
-| 🗣️ **Interview first** | Short rounds of multiple-choice questions, each with a recommended answer. Reply with `1A 2C 3B`. |
+| 🗣️ **Interview first** | Short rounds of multiple-choice questions, each with a recommended answer. Uses your harness's clickable question cards when it has them (such as `AskUserQuestion` in Claude Code); otherwise reply with `1A 2C 3B`. |
 | 🔍 **No hallucinated facts** | It inventories your codebase (stack, infrastructure, auth checks). Every number and tool is tagged `[user]`, `[code]`, or an assumption `(A-n)`; anything unknown becomes `TBD` plus an Open Question. |
 | 🔗 **Full traceability** | Goals ↔ metrics, stories ↔ requirements ↔ acceptance criteria, phases ↔ stories. |
 | 🪜 **Step-by-step plan** | Phased implementation plan built from vertical slices (tracer bullets), ordered by dependency, each sized for one session. |
 | 🧰 **Tech stack when it matters** | A stack table with a reason for every choice; brownfield projects keep their existing stack. |
 | ✅ **Self-review gate** | A quality checklist (sources, proportion, consistency, traceability, plan order) runs before the file is saved. |
-| 📏 **Right-sized** | Three modes: **Micro** (≤ 100 lines, one small change), **Lite** (≤ 250 lines), **Full** (new products, auth, payments, personal data, AI). |
+| 📏 **Right-sized** | Three modes: **Micro** (~80 lines, one small change), **Lite** (~250 lines), **Full** (new products, auth, payments, personal data, AI). |
 | 🌏 **Your language** | Headings and IDs stay in English for agents; the body follows the language you write in. |
 | 🔌 **Works everywhere** | Plain [Agent Skills](https://agentskills.io/specification) format: Claude Code, Codex, OpenCode, Gemini CLI, Copilot, Cursor, and any agent that reads `AGENTS.md`. |
 

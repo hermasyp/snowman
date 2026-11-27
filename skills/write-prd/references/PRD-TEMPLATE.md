@@ -2,7 +2,7 @@
 
 Copy the sections your mode needs (see the Mode map) into the PRD file. Replace each `<placeholder>` with a value from this project; placeholders carry no defaults. Delete every `>` guidance line once its section is filled. Keep the fixed vocabulary exactly as written, in English: headings, ID prefixes, table headers, and enumerated values (Draft, Micro, Lite, Full, P0, MUST, Low/Med/High, Yes/No). Write everything else in the user's language.
 
-**Source tags.** Tag every number, timeframe, vendor, environment, and infrastructure noun at its first use: `[user]` (the user said it), `[code]` (found in the codebase or its docs), or `(A-n)` (you propose it; the assumption is in section 13).
+**Source tags.** Tag every number, timeframe, named standard (RFC, WCAG), vendor, environment, and infrastructure noun at its first use: `[user]` (the user said it), `[code]` (found in the codebase or its docs), or `(A-n)` (you propose it; the assumption is in section 13).
 
 **IDs.** `G` goal, `NG` non-goal, `US` user story, `FR` functional requirement, `NFR` non-functional requirement, `DEC` user decision, `A` assumption, `D` dependency, `R` risk, `Q` open question. Numbers are never reused, even after an item is removed.
 
@@ -29,11 +29,11 @@ Copy the sections your mode needs (see the Mode map) into the PRD file. Replace 
 | 17 Open Questions | ✓ | ✓ | ✓ |
 | 18 Glossary | | ✓ | ✓ |
 | 19 Changelog | ✓ | ✓ | ✓ |
-| **Length budget** | ≤ 100 lines | ≤ 250 lines | ≤ 450 lines |
+| **Length budget** | ~80 lines | ~250 lines | ~450 lines |
 
 Sections outside the mode are left out entirely; keep the original section numbers for the ones you include. Inside an included section, a part that does not apply reads `N/A: <reason>`.
 
-**Length budget** is a target that catches bloat; sections 13 and 17 do not count toward it. Over budget, trim restated content first: requirements that repeat a criterion, prose that repeats a table, detail the implementer can infer. The **never-trim list** stays whatever the length: acceptance criteria (including unauthorized-caller criteria), privacy and security requirements, High-impact risks, and any interface or story that another story's inputs depend on. If the PRD is still over budget, keep the content and note the reason in the Changelog. Anything you remove while trimming moves to a `Deferred:` line under 4.1, so the reader sees what was left out.
+**Length budget** is a target that catches bloat, with 15% tolerance; sections 13 and 17 do not count toward it. Over budget, trim restated content first: requirements that repeat a criterion, prose that repeats a table, detail the implementer can infer. The **never-trim list** stays whatever the length: acceptance criteria (including 401 and 404 criteria), privacy and security requirements, authorization and High-impact risks, memory or streaming bounds for bulk output, failure-state rows, and any interface or story that another story's inputs depend on. If the PRD is still over budget, keep the content and note the reason in the Changelog. When trimming removed something, list it on a `Deferred:` line under 4.1; when nothing was removed, there is no such line.
 
 ---
 
@@ -69,13 +69,13 @@ Sections outside the mode are left out entirely; keep the original section numbe
 
 ## 3. Goals & Success Metrics
 
-> Goals are outcomes for users or the business, never "acceptance criteria pass". Every goal has a metric with a baseline (a value or `TBD`), target, method, and timeframe. One metric is Primary. The method uses tracking that exists [code] or that this PRD builds; otherwise it is an assumption.
+> Goals are outcomes for users or the business, never "acceptance criteria pass". Every goal has a metric with a baseline (a value or `TBD`), target, method, and timeframe. One metric is Primary. The method names the data store and the query or tool that reads it, which exist [code] or are built here; a ratio names where its denominator comes from ("active workspace" defined from stored data).
 
 | ID | Goal | Metric | Baseline | Target | Measured by | Timeframe |
 |---|---|---|---|---|---|---|
 | G-1 | <outcome> | <metric> (Primary) | <value [source] or TBD> | <value [source]> | <tracking that exists or is built here> | <period> |
 
-**Guardrails:** <metric that must not regress, with its threshold, source tag, and a measurement method that exists or is built here; or "none">
+**Guardrails:** <an existing metric this feature could make worse, with its threshold, source tag, and the query or tool that measures it; or "none". A threshold on the new feature itself (its latency, its error rate) is an NFR, not a guardrail.>
 
 ## 4. Non-Goals & Boundaries
 
@@ -109,7 +109,7 @@ Sections outside the mode are left out entirely; keep the original section numbe
 
 ## 6. User Stories & Acceptance Criteria
 
-> One story per user-visible capability, sized for one focused implementation session. Priority: P0 = MVP, must ship; P1 = next phase; P2 = nice to have. The story sentence is in the user's language; the bold Given / when / then keywords stay in English. Acceptance criteria describe one observable result each (one status code, one message, or one state, optionally with "and no side effect"), and cover at least one failure or edge case per P0 story, including the unauthorized caller when the story touches protected data. Micro has no section 7, so its story reads `Requirements: none (Micro)`.
+> One story per user-visible capability, sized for one focused implementation session. Priority: P0 = MVP, must ship; P1 = next phase; P2 = nice to have. The story sentence is in the user's language; the bold Given / when / then keywords stay in English. Each acceptance criterion names one response (a status code, a message, or a screen state) and at most one persisted effect (nothing saved, one email queued); a criterion with more becomes two. Cover at least one failure or edge case per P0 story, and for every new access path both the 401 (no session) and the 404 (caller outside the resource) criteria. A story with more than six criteria, or one that adds more than two interfaces, is split. The 401, 404, and flag-off criteria of an interface count once, outside the six. Every actor is a product user; instrumentation belongs in FR or NFR. Micro has no section 7, so its story reads `Requirements: none (Micro)`.
 
 ### US-001: <Short title>
 
@@ -130,7 +130,7 @@ Sections outside the mode are left out entirely; keep the original section numbe
 
 ## 8. Non-Functional Requirements
 
-> Quality attributes this feature changes or puts at risk, each with a threshold and a source tag. List only categories that apply (performance, security, privacy, accessibility, reliability, observability); one `N/A` line covers the rest.
+> Quality attributes this feature changes or puts at risk, each with a threshold and a source tag, or a binary rule plus the test that proves it ("no comment body appears in logs; checked by a log-capture test"). List only categories that apply (performance, security, privacy, accessibility, reliability, observability); one `N/A` line covers the rest.
 
 | ID | Category | Requirement |
 |---|---|---|
@@ -207,7 +207,9 @@ Sections outside the mode are left out entirely; keep the original section numbe
 |---|---|---|
 | <Unit / Integration / End-to-end / Manual> | <FR or US IDs> | |
 
-**Definition of Done (every story):** acceptance criteria pass as automated tests where feasible; the project's existing lint, type check, and test commands pass; docs updated where behaviour changed.
+> The bold label is fixed vocabulary; write the sentence in the user's language.
+
+**Definition of Done (every story):** <acceptance criteria pass as automated tests where feasible; the project's existing lint, type check, and test commands pass; docs updated where behaviour changed.>
 
 ## 13. Decisions, Assumptions & Dependencies
 
@@ -221,15 +223,23 @@ Sections outside the mode are left out entirely; keep the original section numbe
 
 ## 14. Risks & Mitigations
 
-> Include the operational risks: every terminal state involving money (late payment, failed refund, lost webhook) and every partially delivered output (a stream that fails midway, a batch that stops) needs an operational path (who acts, and how) or an Open Question.
+> Include authorization risks for every new access path. When the feature moves money or produces bulk output, also fill the failure-state table.
 
 | ID | Risk | Likelihood | Impact | Mitigation | Owner |
 |---|---|---|---|---|---|
 | R-1 | <risk> | <Low / Med / High> | <Low / Med / High> | <action, traced to an FR or step when it is built> | <name or TBD> |
 
+**Failure states** (money and bulk output only; otherwise `N/A: <reason>`):
+
+> One row per terminal state that leaves money or output in a bad place: late payment, payment for a slot that is gone, wrong amount, failed refund, lost webhook, a download or batch that stops midway. "Detected by" names a mechanism (a scheduled check, a reconciliation query, a row count or checksum in the output), not "the user notices".
+
+| State | Detected by | Who acts | How |
+|---|---|---|---|
+| <state> | <mechanism> | <role> | <action, traced to an FR, step, or Open Question> |
+
 ## 15. Implementation Plan
 
-> Phases in delivery order. Phase 1 is the MVP and contains every P0 story. Each step is a tracer bullet: a thin vertical slice through every layer it touches, demoable on its own, sized for one focused session. Order steps so each step's acceptance criteria can be verified with only that step and earlier ones, and so no step breaks a Never boundary or privacy rule, even temporarily. A story that fits one session is one step. Add Phase 0 only when prerequisites from section 13 must be built first.
+> Phases in delivery order. Phase 1 is the MVP and contains every P0 story. Each step is a tracer bullet: a thin vertical slice through every layer it touches, demoable on its own, sized for one focused session. Order steps so each step's acceptance criteria can be verified with only that step and earlier ones, and so a Never boundary or privacy rule about a code path holds from the first step that creates it. A story that fits one session is one step. Add Phase 0 only when prerequisites from section 13 must be built first.
 
 ### Phase 0: Foundations
 
@@ -255,6 +265,8 @@ Sections outside the mode are left out entirely; keep the original section numbe
 - **Communication:** <changelog, docs, support briefing, or "none">
 
 ## 17. Open Questions
+
+> A question is Blocking only when a wrong guess could expose data, lose money, or force an irreversible change (a destructive migration, a published contract). Every other question has an assumption with a default and is non-blocking, even when a step uses its answer; its Due column may still name that step.
 
 | ID | Question | Owner | Blocking? | Due |
 |---|---|---|---|---|

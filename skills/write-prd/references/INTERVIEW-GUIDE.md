@@ -29,13 +29,24 @@ Rules:
 - Every question has 2–4 concrete options, then one last lettered "Other" option for free text (not counted in the 2–4).
 - Exactly one option is marked **(Recommended)** with a reason of a few words, drawn from what you know so far.
 - Options are mutually exclusive unless the question says "pick any".
-- If the harness has a structured question tool (multiple-choice UI), use it with the same content.
 - Write questions and options in the user's language.
 - Order questions so the most scope-shaping ones come first.
 - A question whose answer depends on another open question waits for the next round. Each round, re-check what is now answerable.
 - After each round, restate in one line what you now know, then ask the next round or proceed to the brief.
 
 Stop asking when the readiness gate in `SKILL.md` passes. Typical runs take 1–3 rounds. A detailed prompt may need zero rounds: go straight to the brief.
+
+## Structured question tools
+
+When the harness gives you a tool that shows multiple-choice questions as clickable cards (in Claude Code, `AskUserQuestion`), ask each round through it instead of as text. You still write every question, option, and recommendation; the tool only changes how the user sees and answers them. Fit the round to the tool:
+
+- **Questions per call**: respect the tool's limit (`AskUserQuestion`: 4). A round with more questions becomes two calls, or its least scope-shaping question moves to the next round.
+- **Options**: 2–4 concrete options. Leave out your own "Other" option when the tool adds a free-text choice itself (`AskUserQuestion` does).
+- **Recommended**: put the recommended option first and end its label with "(Recommended)"; the reason goes in the option's description.
+- **Labels**: short option labels (a few words) and, where the tool asks for one, a short header per question (`AskUserQuestion`: 12 characters). Detail goes in the description.
+- **Multiple answers**: use the tool's multi-select only for questions phrased "pick any".
+
+Record the answers exactly as with text rounds: each picked option becomes a `DEC` with its full value. When the harness has no such tool, or a call fails, ask the same round in the text format above.
 
 ## Question bank
 
