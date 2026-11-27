@@ -1,0 +1,13 @@
+{
+  "name": "snowman",
+  "owner": { "name": "hermasyp", "url": "https://github.com/hermasyp" },
+  "metadata": { "description": "PRD-writing skills for coding agents." },
+  "plugins": [
+    {
+      "name": "snowman",
+      "source": "./",
+      "description": "Write structured, implementation-ready PRDs through a guided interview.",
+      "category": "productivity"
+    }
+  ]
+}

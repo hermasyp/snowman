@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="snowman logo">
+  <rect width="512" height="512" rx="112" fill="#0F2A43"/>
+  <g transform="translate(56 56) scale(2.5)">
+    <path d="M130 16 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="#7CC4FF"/>
+    <path d="M24 34 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#7CC4FF" opacity="0.6"/>
+    <circle cx="80" cy="112" r="42" fill="#F5FAFF"/>
+    <circle cx="80" cy="46" r="26" fill="#F5FAFF"/>
+    <circle cx="71" cy="42" r="3.5" fill="#0F2A43"/>
+    <circle cx="89" cy="42" r="3.5" fill="#0F2A43"/>
+    <path d="M80 48 L101 52.5 L80 56 Z" fill="#F28C38"/>
+    <rect x="53" y="66" width="54" height="10" rx="5" fill="#2F80ED"/>
+    <rect x="92" y="70" width="10" height="20" rx="4" fill="#2F80ED"/>
+    <rect x="56" y="95" width="10" height="10" rx="2.5" fill="#2F80ED"/>
+    <path d="M58.5 100 l2 2 4 -4" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="72" y="98" width="32" height="4" rx="2" fill="#9DB3C8"/>
+    <rect x="56" y="110" width="10" height="10" rx="2.5" fill="#2F80ED"/>
+    <path d="M58.5 115 l2 2 4 -4" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="72" y="113" width="26" height="4" rx="2" fill="#9DB3C8"/>
+    <rect x="57" y="126" width="8" height="8" rx="2" fill="none" stroke="#9DB3C8" stroke-width="2"/>
+    <rect x="72" y="128" width="30" height="4" rx="2" fill="#C9D7E4"/>
+  </g>
+</svg>
