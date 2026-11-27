@@ -1,12 +1,39 @@
 # PRD Template
 
-Copy everything below the line into the PRD file. Replace each `<placeholder>`. Delete every `>` guidance line once its section is filled. Keep the fixed vocabulary exactly as written, in English: headings, ID prefixes, table headers, and enumerated values (Draft, Lite, P0, MUST, Low/Med/High, Yes/No). Write everything else in the user's language.
+Copy the sections your mode needs (see the Mode map) into the PRD file. Replace each `<placeholder>` with a value from this project; placeholders carry no defaults. Delete every `>` guidance line once its section is filled. Keep the fixed vocabulary exactly as written, in English: headings, ID prefixes, table headers, and enumerated values (Draft, Micro, Lite, Full, P0, MUST, Low/Med/High, Yes/No). Write everything else in the user's language.
 
-A number the user did not give (a target, a limit, a budget) may be proposed; reference the assumption that records it, e.g. `≥ 15% (A-3)`.
+**Source tags.** Tag every number, timeframe, vendor, environment, and infrastructure noun at its first use: `[user]` (the user said it), `[code]` (found in the codebase or its docs), or `(A-n)` (you propose it; the assumption is in section 13).
 
-A section that does not apply stays, with the single line `N/A: <reason>`.
+**IDs.** `G` goal, `NG` non-goal, `US` user story, `FR` functional requirement, `NFR` non-functional requirement, `DEC` user decision, `A` assumption, `D` dependency, `R` risk, `Q` open question. Numbers are never reused, even after an item is removed.
 
-ID prefixes: `G` goal, `NG` non-goal, `US` user story, `FR` functional requirement, `NFR` non-functional requirement, `A` assumption, `D` dependency, `R` risk, `Q` open question. Numbers are never reused, even after an item is removed.
+## Mode map
+
+| Section | Micro | Lite | Full |
+|---|---|---|---|
+| Metadata, 1 Overview | ✓ | ✓ | ✓ |
+| 2 Problem & Context | | ✓ | ✓ |
+| 3 Goals & Success Metrics | | ✓ | ✓ |
+| 4 Non-Goals & Boundaries | ✓ | ✓ | ✓ |
+| 5 Users & Personas | | ✓ | ✓ |
+| 6 User Stories & Acceptance Criteria | ✓ (one story) | ✓ | ✓ |
+| 7 Functional Requirements | | ✓ | ✓ |
+| 8 Non-Functional Requirements | | ✓ | ✓ |
+| 9 User Experience & Flows | | ✓ | ✓ |
+| 10 Technical Considerations | 10.4 only | ✓ | ✓ |
+| 11 AI System Requirements | | | ✓ when AI is involved |
+| 12 Testing & Verification | ✓ | ✓ | ✓ |
+| 13 Decisions, Assumptions & Dependencies | ✓ | ✓ | ✓ |
+| 14 Risks & Mitigations | | ✓ | ✓ |
+| 15 Implementation Plan | ✓ (one step) | ✓ | ✓ |
+| 16 Release & Rollout | | ✓ | ✓ |
+| 17 Open Questions | ✓ | ✓ | ✓ |
+| 18 Glossary | | ✓ | ✓ |
+| 19 Changelog | ✓ | ✓ | ✓ |
+| **Length budget** | ≤ 100 lines | ≤ 250 lines | ≤ 450 lines |
+
+Sections outside the mode are left out entirely; keep the original section numbers for the ones you include. Inside an included section, a part that does not apply reads `N/A: <reason>`.
+
+**Length budget** is a target that catches bloat; sections 13 and 17 do not count toward it. Over budget, trim restated content first: requirements that repeat a criterion, prose that repeats a table, detail the implementer can infer. The **never-trim list** stays whatever the length: acceptance criteria (including unauthorized-caller criteria), privacy and security requirements, High-impact risks, and any interface or story that another story's inputs depend on. If the PRD is still over budget, keep the content and note the reason in the Changelog. Anything you remove while trimming moves to a `Deferred:` line under 4.1, so the reader sees what was left out.
 
 ---
 
@@ -18,63 +45,61 @@ ID prefixes: `G` goal, `NG` non-goal, `US` user story, `FR` functional requireme
 | Version | 0.1 |
 | Owner | <name or TBD> |
 | Last updated | <YYYY-MM-DD> |
-| Mode | Lite \| Full |
+| Mode | <Micro, Lite, or Full> |
 | Related | <links to designs, tickets, ADRs, or "none"> |
 
 ## 1. Overview
 
-> Three short paragraphs a stakeholder can read in 30 seconds.
+> Three short paragraphs a stakeholder can read in 30 seconds. Why now may be `TBD` with an Open Question.
 
 **Problem:** <1–2 sentences: who hurts, and how.>
 
 **Solution:** <1–2 sentences: what we will build.>
 
-**Why now:** <1 sentence: the trigger.>
+**Why now:** <1 sentence: the trigger, or TBD (Q-n).>
 
 ## 2. Problem & Context
 
-> Current state, the pain, and evidence. Unknown evidence is written as `TBD` and gets an Open Question.
+> Current state, the pain, and evidence. Unknown evidence is `TBD` and gets an Open Question.
 
 - **Current state:** <how it works today, or "does not exist">
 - **Pain points:**
-  - <pain 1>
-  - <pain 2>
-- **Evidence:** <tickets, metrics, quotes, or TBD>
+  - <pain>
+- **Evidence:** <tickets, metrics, quotes with source tags, or TBD (Q-n)>
 
 ## 3. Goals & Success Metrics
 
-> Every goal has a metric with a baseline, target, method, and timeframe. One metric is marked Primary. A guardrail is a metric that must not get worse.
+> Goals are outcomes for users or the business, never "acceptance criteria pass". Every goal has a metric with a baseline (a value or `TBD`), target, method, and timeframe. One metric is Primary. The method uses tracking that exists [code] or that this PRD builds; otherwise it is an assumption.
 
 | ID | Goal | Metric | Baseline | Target | Measured by | Timeframe |
 |---|---|---|---|---|---|---|
-| G-1 | <goal> | <metric> (Primary) | <value or TBD> | <value> | <event, query, survey, benchmark> | <e.g. 30 days after launch> |
-| G-2 | <goal> | <metric> | | | | |
+| G-1 | <outcome> | <metric> (Primary) | <value [source] or TBD> | <value [source]> | <tracking that exists or is built here> | <period> |
 
-**Guardrails:** <metric that must not regress, with its threshold>
+**Guardrails:** <metric that must not regress, with its threshold, source tag, and a measurement method that exists or is built here; or "none">
 
 ## 4. Non-Goals & Boundaries
 
 ### 4.1 Non-Goals
 
-> At least three concrete exclusions that someone could reasonably assume are included. Each says what is excluded and, if deferred, when it might return.
+> Concrete exclusions someone could reasonably assume are included (Micro: at least one; Lite and Full: at least three). Each says what is excluded and, if deferred, when it might return. No non-goal may contradict a story.
 
 - **NG-1:** <excluded thing> (<deferred to Phase N / not planned>)
-- **NG-2:** ...
-- **NG-3:** ...
 
 ### 4.2 Agent Boundaries
 
-> Rules for the developer or AI agent implementing this PRD. Specific to this project, not generic advice.
+> Rules for the developer or AI agent implementing this PRD, specific to this project: name its real modules, data, and conventions.
 
-- ✅ **Always:** <e.g. run the test suite before marking a story done; follow the existing API error format>
-- ⚠️ **Ask first:** <e.g. adding a dependency; changing the database schema of existing tables; touching auth>
-- 🚫 **Never:** <e.g. commit secrets; modify the billing module; delete user data in migrations>
+- ✅ **Always:** <rule>
+- ⚠️ **Ask first:** <rule>
+- 🚫 **Never:** <rule>
 
 ## 5. Users & Personas
 
+> Every actor named in any story or requirement appears in the roles table.
+
 | Persona | Description | Primary need |
 |---|---|---|
-| <name / role> | <who they are, context, technical level> | <what they need from this feature> |
+| <role> | <who they are, context> | <what they need from this feature> |
 
 **Roles & permissions:**
 
@@ -84,42 +109,32 @@ ID prefixes: `G` goal, `NG` non-goal, `US` user story, `FR` functional requireme
 
 ## 6. User Stories & Acceptance Criteria
 
-> One story per user-visible capability, sized for one focused implementation session. Priority: P0 = MVP, must ship; P1 = important, next phase; P2 = nice to have. Acceptance criteria use Given/When/Then and describe observable behaviour a test can check. Cover at least one failure or edge case per P0 story.
+> One story per user-visible capability, sized for one focused implementation session. Priority: P0 = MVP, must ship; P1 = next phase; P2 = nice to have. The story sentence is in the user's language; the bold Given / when / then keywords stay in English. Acceptance criteria describe one observable result each (one status code, one message, or one state, optionally with "and no side effect"), and cover at least one failure or edge case per P0 story, including the unauthorized caller when the story touches protected data. Micro has no section 7, so its story reads `Requirements: none (Micro)`.
 
 ### US-001: <Short title>
 
 - **Priority:** P0
 - **Story:** As a <persona>, I want <capability> so that <benefit>.
 - **Acceptance criteria:**
-  - [ ] **Given** <context>, **when** <action>, **then** <observable result>.
-  - [ ] **Given** <failure context>, **when** <action>, **then** <error behaviour>.
-- **Requirements:** FR-001, FR-002
-
-### US-002: <Short title>
-
-...
+  - [ ] **Given** <context>, **when** <action>, **then** <one observable result>.
+  - [ ] **Given** <failure context>, **when** <action>, **then** <one error result>.
+- **Requirements:** FR-001
 
 ## 7. Functional Requirements
 
-> What the system must do. Use MUST / SHOULD / MAY (RFC 2119). Each requirement is one testable statement and traces to at least one story.
+> System behaviour behind the stories, using MUST / SHOULD / MAY (RFC 2119). Each requirement adds a rule the acceptance criteria do not already state word for word (validation, limits, ordering, side effects, contracts). Each traces to at least one story, and each story lists it back.
 
 | ID | Requirement | Level | Story |
 |---|---|---|---|
-| FR-001 | The system <does X> when <condition>. | MUST | US-001 |
-| FR-002 | | SHOULD | US-001 |
+| FR-001 | <The system does X when Y.> | MUST | US-001 |
 
 ## 8. Non-Functional Requirements
 
-> Quality attributes, each with a number or a named standard. Include only categories that apply; the rest go in one `N/A` line.
+> Quality attributes this feature changes or puts at risk, each with a threshold and a source tag. List only categories that apply (performance, security, privacy, accessibility, reliability, observability); one `N/A` line covers the rest.
 
 | ID | Category | Requirement |
 |---|---|---|
-| NFR-001 | Performance | <e.g. p95 response time ≤ 300 ms at 50 req/s> |
-| NFR-002 | Security | <e.g. endpoint requires authenticated session; rate limit 5 attempts / 15 min / IP> |
-| NFR-003 | Privacy | <e.g. no personal data in logs; retention 30 days> |
-| NFR-004 | Accessibility | <e.g. WCAG 2.2 AA; full keyboard operation> |
-| NFR-005 | Reliability | <e.g. 99.9% monthly availability; retries with backoff> |
-| NFR-006 | Observability | <e.g. events X, Y emitted; error rate alert above 2%> |
+| NFR-001 | <category> | <measurable requirement with source tag> |
 
 ## 9. User Experience & Flows
 
@@ -127,29 +142,28 @@ ID prefixes: `G` goal, `NG` non-goal, `US` user story, `FR` functional requireme
 
 1. <User does ...>
 2. <System responds ...>
-3. ...
 
 ### 9.2 States & edge cases
 
-> Every screen or endpoint in the primary flow: what the user sees in each state.
+> Each screen or endpoint in the primary flow, and what the user sees in each state; `N/A` where a state cannot occur.
 
 | Screen / endpoint | Loading | Empty | Error | Success |
 |---|---|---|---|---|
 | <name> | <...> | <...> | <...> | <...> |
 
-**Edge cases:** <concurrent edits, expired session, offline, duplicate submit, very large input, ...>
+**Edge cases:** <the ones that apply: concurrent edits, expired session, duplicate submit, very large input, ...>
 
 **Design references:** <links, existing components to reuse, or "none">
 
 ## 10. Technical Considerations
 
-> Decisions and constraints that shape the implementation, written as behaviour and contracts. No code. For brownfield work, name the existing modules and patterns to follow. Every stack choice has a reason sourced from the user or the codebase.
+> Decisions and constraints that shape the implementation, written as behaviour and contracts. No code. For brownfield work, name the existing modules and patterns to follow.
 
 ### 10.1 Tech stack
 
 | Layer | Choice | Reason |
 |---|---|---|
-| <Frontend / Backend / Database / Hosting / ...> | <technology, version if it matters> | <existing stack / user requirement / trade-off> |
+| <layer> | <technology> | <[code], [user], or (A-n)> |
 
 ### 10.2 Architecture overview
 
@@ -159,9 +173,11 @@ ID prefixes: `G` goal, `NG` non-goal, `US` user story, `FR` functional requireme
 
 | Entity | Key fields | Notes |
 |---|---|---|
-| <entity> | <field: type, ...> | <new / changed / constraints> |
+| <entity> | <field: type, ...> | <new / changed / constraints / indexes> |
 
 ### 10.4 Interfaces & integrations
+
+> Every interface the feature adds or changes: inputs, outputs, each error with its status, the authorization check, and ordering or pagination rules.
 
 | Interface | Direction | Contract |
 |---|---|---|
@@ -169,77 +185,71 @@ ID prefixes: `G` goal, `NG` non-goal, `US` user story, `FR` functional requireme
 
 ### 10.5 Constraints
 
-- <performance budget, platform limits, backwards compatibility, migration rules, ...>
+- <constraint with source tag>
 
 ## 11. AI System Requirements
 
-> Only for features that use an LLM or ML model; otherwise `N/A: no AI component`.
+> Full mode only, for features that call an LLM or ML model.
 
-- **Model & tools:** <model, tools/APIs it may call, context sources>
+- **Model & tools:** <model, tools it may call, context sources>
 - **Inputs → outputs:** <what goes in, what comes out, format>
+- **Data sent to the provider:** <fields, redaction rules that a test can check>
 - **Evaluation:** <eval set size and source, metric, pass threshold>
 - **Guardrails:** <what it must refuse or never output; human-in-the-loop points>
-- **Failure behaviour:** <low confidence, timeout, provider outage>
-- **Budget:** <cost and latency per request>
+- **Failure behaviour:** <low confidence, timeout, provider outage: what the user sees>
+- **Budget:** <cost and latency per request, with the cap that enforces it>
 
 ## 12. Testing & Verification
 
-> How we prove the PRD is met. Map test levels to what they cover.
+> How we prove the PRD is met, using the test tooling that exists [code] or is chosen here.
 
 | Level | Covers | Notes |
 |---|---|---|
-| Unit | <business rules in FR-...> | |
-| Integration | <API contracts, DB, external services> | |
-| End-to-end | <primary flow in 9.1> | |
-| Manual / UAT | <what a human checks, who signs off> | |
+| <Unit / Integration / End-to-end / Manual> | <FR or US IDs> | |
 
-**Definition of Done (every story):** acceptance criteria pass as automated tests where feasible; lint, type check, and test suite pass; no new errors in logs; docs updated where behaviour changed.
+**Definition of Done (every story):** acceptance criteria pass as automated tests where feasible; the project's existing lint, type check, and test commands pass; docs updated where behaviour changed.
 
-## 13. Assumptions & Dependencies
+## 13. Decisions, Assumptions & Dependencies
 
-| ID | Type | Statement | If wrong |
-|---|---|---|---|
-| A-1 | Assumption | <what we believe is true> | <impact> |
-| D-1 | Dependency | <team, service, vendor, or decision we rely on> | <impact if late or unavailable> |
+> `DEC`: settled by the user (source: round or message). `A`: proposed by you and not confirmed; every product rule the user did not state is one, and each row states every value its tags stand for. `D`: something this work relies on that it does not build in its own stories. With no user answers (an unattended run), write the single line `No user decisions: unattended run.` above the table and use no `DEC` IDs.
+
+| ID | Type | Statement | Source | If wrong |
+|---|---|---|---|---|
+| DEC-1 | Decision | <what the user decided> | user, round <n> | |
+| A-1 | Assumption | <what we believe or propose> | agent | <impact> |
+| D-1 | Dependency | <team, service, vendor, or prerequisite> | <code / user / agent> | <impact if late or unavailable> |
 
 ## 14. Risks & Mitigations
 
+> Include the operational risks: every terminal state involving money (late payment, failed refund, lost webhook) and every partially delivered output (a stream that fails midway, a batch that stops) needs an operational path (who acts, and how) or an Open Question.
+
 | ID | Risk | Likelihood | Impact | Mitigation | Owner |
 |---|---|---|---|---|---|
-| R-1 | <risk> | Low / Med / High | Low / Med / High | <action> | <name or TBD> |
+| R-1 | <risk> | <Low / Med / High> | <Low / Med / High> | <action, traced to an FR or step when it is built> | <name or TBD> |
 
 ## 15. Implementation Plan
 
-> Phases in delivery order. Phase 1 is the MVP and contains every P0 story. Each step is a tracer bullet: a thin vertical slice through every layer it touches, demoable on its own, sized for one focused session, ordered so each step only depends on earlier ones. Add Phase 0 only when prerequisites from section 13 must be built first; otherwise delete it.
+> Phases in delivery order. Phase 1 is the MVP and contains every P0 story. Each step is a tracer bullet: a thin vertical slice through every layer it touches, demoable on its own, sized for one focused session. Order steps so each step's acceptance criteria can be verified with only that step and earlier ones, and so no step breaks a Never boundary or privacy rule, even temporarily. A story that fits one session is one step. Add Phase 0 only when prerequisites from section 13 must be built first.
 
 ### Phase 0: Foundations
 
-- **Goal:** <the prerequisites Phase 1 needs, e.g. project setup, login, product catalog>
+- **Goal:** <the prerequisites Phase 1 needs>
 - **Dependencies:** D-1
 - **Steps:**
   1. <minimal end-to-end foundation slice> (D-1)
-- **Exit criteria:** <e.g. a user can sign in and see the product list in staging; test suite runs in CI>
+- **Exit criteria:** <observable, checkable>
 
 ### Phase 1: <MVP name>
 
 - **Goal:** <what is true when this phase ships>
-- **Stories:** US-001, US-002
+- **Stories:** US-001
 - **Steps:**
-  1. <slice 1: e.g. "Persist and fetch X end to end (schema, API, minimal UI, tests)"> (US-001)
-  2. <slice 2> (US-001)
-  3. <slice 3> (US-002)
-- **Exit criteria:** <observable, checkable: e.g. all P0 acceptance criteria pass in staging; G-1 metric is being recorded>
-
-### Phase 2: <name>
-
-- **Goal:** ...
-- **Stories:** ...
-- **Steps:** ...
-- **Exit criteria:** ...
+  1. <slice> (US-001)
+- **Exit criteria:** <observable, checkable, in an environment that exists [code] or is set up in Phase 0>
 
 ## 16. Release & Rollout
 
-- **Rollout:** <feature flag, % rollout, beta group, or "all at once">
+- **Rollout:** <flag mechanism that exists [code] or is built here, staged rollout, or "all at once">
 - **Migration:** <data or schema migration, backfill, or "none">
 - **Rollback:** <how to undo safely>
 - **Communication:** <changelog, docs, support briefing, or "none">
@@ -248,9 +258,11 @@ ID prefixes: `G` goal, `NG` non-goal, `US` user story, `FR` functional requireme
 
 | ID | Question | Owner | Blocking? | Due |
 |---|---|---|---|---|
-| Q-1 | <question> | <name or TBD> | Yes / No | <date or TBD> |
+| Q-1 | <question> | <name or TBD> | <Yes / No> | <date or TBD> |
 
 ## 18. Glossary
+
+> Domain terms and project-specific acronyms. Common technical acronyms (API, HTTP, JSON, SQL, UI, CI, p95, UTC, JWT, CSV) need no entry.
 
 | Term | Definition |
 |---|---|

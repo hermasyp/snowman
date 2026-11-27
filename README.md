@@ -36,11 +36,12 @@ Most PRD prompts produce a wall of nice-sounding text. `write-prd` produces a do
 | 🎯 **Measurable goals** | Every goal has a metric, baseline, target, method, and timeframe. "Fast" and "intuitive" are rewritten as numbers. |
 | 🧱 **Clear boundaries** | Explicit non-goals, plus ✅ Always / ⚠️ Ask first / 🚫 Never rules for the agent that implements the PRD. |
 | 🗣️ **Interview first** | Short rounds of multiple-choice questions, each with a recommended answer. Reply with `1A 2C 3B`. |
-| 🔍 **No hallucinated facts** | It reads your codebase for the stack and existing patterns. Anything unknown becomes `TBD` plus an Open Question. |
+| 🔍 **No hallucinated facts** | It inventories your codebase (stack, infrastructure, auth checks). Every number and tool is tagged `[user]`, `[code]`, or an assumption `(A-n)`; anything unknown becomes `TBD` plus an Open Question. |
 | 🔗 **Full traceability** | Goals ↔ metrics, stories ↔ requirements ↔ acceptance criteria, phases ↔ stories. |
 | 🪜 **Step-by-step plan** | Phased implementation plan built from vertical slices (tracer bullets), ordered by dependency, each sized for one session. |
 | 🧰 **Tech stack when it matters** | A stack table with a reason for every choice; brownfield projects keep their existing stack. |
-| ✅ **Self-review gate** | A quality checklist (goals, boundaries, traceability, language, plan) runs before the file is saved. |
+| ✅ **Self-review gate** | A quality checklist (sources, proportion, consistency, traceability, plan order) runs before the file is saved. |
+| 📏 **Right-sized** | Three modes: **Micro** (≤ 100 lines, one small change), **Lite** (≤ 250 lines), **Full** (new products, auth, payments, personal data, AI). |
 | 🌏 **Your language** | Headings and IDs stay in English for agents; the body follows the language you write in. |
 | 🔌 **Works everywhere** | Plain [Agent Skills](https://agentskills.io/specification) format: Claude Code, Codex, OpenCode, Gemini CLI, Copilot, Cursor, and any agent that reads `AGENTS.md`. |
 
@@ -241,8 +242,8 @@ flowchart LR
 |---|---|---|
 | 1. 🔍 Scan context | Reads README, `AGENTS.md`, manifests, existing PRDs. Greenfield or brownfield? | Product and stack stated in two lines |
 | 2. 🗣️ Interview | Rounds of ≤ 5 lettered questions with a recommendation each | Readiness gate passes: problem, user, measurable goal, scope, MVP |
-| 3. 📝 Confirm brief | One-screen summary; picks Lite or Full mode | You confirm |
-| 4. ✍️ Draft | Fills the 20-section template | Every section filled or `N/A: <reason>` |
+| 3. 📝 Confirm brief | One-screen summary; picks Micro, Lite, or Full mode | You confirm |
+| 4. ✍️ Draft | Fills the template sections for its mode | Every section in the mode filled or `N/A: <reason>` |
 | 5. ✅ Self-review | Runs the quality checklist and fixes failures | Every item passes or becomes an Open Question |
 | 6. 💾 Save | Writes `docs/prd/<slug>-prd.md`; never overwrites without asking | File on disk |
 | 7. 🤝 Hand off | Summary, blocking questions, next step | It stops; no code is written |
@@ -264,14 +265,14 @@ flowchart LR
 | 10 | Technical Considerations | Tech stack table with reasons, architecture, data model, interfaces |
 | 11 | AI System Requirements | Model, evals, guardrails, budget (only if AI is involved) |
 | 12 | Testing & Verification | Test levels, Definition of Done |
-| 13 | Assumptions & Dependencies | `A-n`, `D-n` with impact if wrong |
+| 13 | Decisions, Assumptions & Dependencies | `DEC-n` (what you said), `A-n` (what the agent proposed), `D-n`, each with its source |
 | 14 | Risks & Mitigations | Likelihood, impact, mitigation, owner |
 | 15 | Implementation Plan | Phases → vertical-slice steps → exit criteria |
 | 16 | Release & Rollout | Flags, migration, rollback |
 | 17 | Open Questions | `Q-n`, owner, blocking flag |
 | 18–19 | Glossary, Changelog | |
 
-See a finished example: [`EXAMPLE-PRD.md`](skills/write-prd/references/EXAMPLE-PRD.md).
+Micro mode keeps only Overview, Boundaries, one story, Interfaces, Testing, Decisions, Plan, Open Questions, and Changelog. See finished Lite and Micro examples in [`EXAMPLE-PRD.md`](skills/write-prd/references/EXAMPLE-PRD.md).
 
 ## 🗂️ Repository layout
 
@@ -280,10 +281,10 @@ snowman/
 ├── skills/write-prd/
 │   ├── SKILL.md                    # the 7-step workflow
 │   └── references/
-│       ├── PRD-TEMPLATE.md         # 20-section template with inline guidance
+│       ├── PRD-TEMPLATE.md         # template, mode map, inline guidance
 │       ├── INTERVIEW-GUIDE.md      # question format + question bank
 │       ├── QUALITY-CHECKLIST.md    # self-review gate
-│       └── EXAMPLE-PRD.md          # finished reference PRD
+│       └── EXAMPLE-PRD.md          # finished Lite and Micro examples
 ├── .claude-plugin/                 # Claude Code plugin + marketplace manifests
 ├── scripts/install.sh              # multi-agent installer
 ├── assets/                         # logo and banner
