@@ -13,15 +13,17 @@
 </p>
 
 <p align="center">
-  <b>Turn a one-line idea into a PRD an AI agent can build from.</b><br>
-  Interview → Brief → <code>PRD.md</code> → Self-review. Goals you can measure, boundaries you can enforce, a plan you can ship step by step.
+  <b>Turn a one-line idea into a PRD (or a game design document) an AI agent can build from.</b><br>
+  Interview → Brief → <code>PRD.md</code> / <code>GDD.md</code> → Self-review. Goals you can measure, boundaries you can enforce, a plan you can ship step by step.
 </p>
 
 <p align="center">
+  <a href="#-skills">Skills</a> ·
   <a href="#-install">Install</a> ·
   <a href="#-usage">Usage</a> ·
   <a href="#-how-it-works">How it works</a> ·
   <a href="#-whats-in-the-prd">What's in the PRD</a> ·
+  <a href="#-linked-documents-and-game-projects">Linked documents</a> ·
   <a href="#-bahasa-indonesia">Bahasa Indonesia</a>
 </p>
 
@@ -44,6 +46,13 @@ Most PRD prompts produce a wall of nice-sounding text. `write-prd` produces a do
 | 📏 **Right-sized** | Three modes: **Micro** (~80 lines, one small change), **Lite** (~250 lines), **Full** (new products, auth, payments, personal data, AI). |
 | 🌏 **Your language** | Headings and IDs stay in English for agents; the body follows the language you write in. |
 | 🔌 **Works everywhere** | Plain [Agent Skills](https://agentskills.io/specification) format: Claude Code, Codex, OpenCode, Gemini CLI, Copilot, Cursor, and any agent that reads `AGENTS.md`. |
+
+## 🧩 Skills
+
+| Skill | Writes | Use it for |
+|---|---|---|
+| [`write-prd`](skills/write-prd/SKILL.md) | `docs/prd/<slug>-prd.md` | A feature or product PRD, standalone or one of a linked set |
+| [`write-gdd`](skills/write-gdd/SKILL.md) | `docs/gdd/<slug>-gdd.md` | A game design document: vision, core loop, `GD-nnn` rules, economy, content tables, milestones |
 
 ## 📦 Install
 
@@ -118,6 +127,10 @@ npx skills add hermasyp/snowman -a opencode -g
 gemini skills install https://github.com/hermasyp/snowman.git --path skills/write-prd
 ```
 
+```bash
+gemini skills install https://github.com/hermasyp/snowman.git --path skills/write-gdd
+```
+
 Gemini CLI also reads `~/.agents/skills`, so the quick install works as well.
 
 </details>
@@ -168,13 +181,14 @@ bash ~/snowman/scripts/install.sh --agent all --global --link
 <details>
 <summary><b>🧩 Other harnesses</b> (DeepSeek-based agents, custom harnesses, anything without skill support)</summary>
 
-1. Copy `skills/write-prd/` into your project, for example to `.agents/skills/write-prd/`.
+1. Copy `skills/write-prd/` (and `skills/write-gdd/` for games) into your project, for example to `.agents/skills/`.
 2. Add this to your `AGENTS.md` (or the system prompt your harness uses):
 
 ```markdown
-## Writing PRDs
+## Writing PRDs and GDDs
 When asked to write a PRD, product spec, or requirements document, read and follow
-`.agents/skills/write-prd/SKILL.md`, loading the files it references as each step needs them.
+`.agents/skills/write-prd/SKILL.md`. When asked for a game design document, follow
+`.agents/skills/write-gdd/SKILL.md`. Load the files each one references as its steps need them.
 ```
 
 The skill uses no agent-specific tools, so any model that can read files and ask questions can run it.
@@ -195,6 +209,7 @@ Or just ask in your own words; the skill triggers on requests like these:
 Write a PRD for a team invite feature
 Buatkan PRD untuk fitur notifikasi pembayaran
 Spec out an AI summary feature for support tickets
+Buatkan GDD untuk game manajemen kafe di Godot 4
 ```
 
 What a session looks like:
@@ -274,6 +289,24 @@ flowchart LR
 
 Micro mode keeps only Overview, Boundaries, one story, Interfaces, Testing, Decisions, Plan, Open Questions, and Changelog. See finished Lite and Micro examples in [`EXAMPLE-PRD.md`](skills/write-prd/references/EXAMPLE-PRD.md).
 
+## 🔗 Linked documents and game projects
+
+A product that spans several areas gets a set of linked documents instead of one large PRD. Each fact lives in one document; the others cite it as `<file-stem>#<ID>` (for example `cafe-gdd#GD-004`, `cafe-contracts-prd#FR-012`). A PRD's metadata can name its `parent`, the PRDs it `depends_on`, and its `source_docs`; standalone PRDs need none of these.
+
+Recommended order for a game:
+
+1. `/write-gdd`: the game design document, the source of truth for design (`GD-nnn` rules).
+2. `/write-prd` for the **master PRD** (Full): vision, scope, roadmap, cross-area decisions, with the GDD in `source_docs`.
+3. `/write-prd` for the **contracts PRD** (Lite): data schemas, asset specs, save format, API contracts.
+4. `/write-prd` for each **client vertical slice** (core loop, economy, decoration, save/load) and each asset batch, as children of the master PRD that depend on the contracts PRD.
+5. Backend and admin PRDs later, when a real need appears (cloud save, purchase validation, live ops).
+
+[`MULTI-PRD-GUIDE.md`](skills/write-prd/references/MULTI-PRD-GUIDE.md) explains what each document in the set owns, with an example document map.
+
+### External references
+
+`write-gdd` can point a finished GDD to skills from [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) (Apache-2.0) for implementation, such as `game-ai`, `save-systems`, and the Godot skills. This repository links to them by name only and copies none of their text; [`RELATED-SKILLS.md`](skills/write-gdd/references/RELATED-SKILLS.md) maps them to GDD sections and lists what they do not cover (simulation and tycoon economies, monetization).
+
 ## 🗂️ Repository layout
 
 ```text
@@ -284,7 +317,16 @@ snowman/
 │       ├── PRD-TEMPLATE.md         # template, mode map, inline guidance
 │       ├── INTERVIEW-GUIDE.md      # question format + question bank
 │       ├── QUALITY-CHECKLIST.md    # self-review gate
+│       ├── MULTI-PRD-GUIDE.md      # linked document sets
 │       └── EXAMPLE-PRD.md          # finished Lite and Micro examples
+├── skills/write-gdd/
+│   ├── SKILL.md                    # the 7-step GDD workflow
+│   └── references/
+│       ├── GDD-TEMPLATE.md         # template, mode map, inline guidance
+│       ├── INTERVIEW-GUIDE.md      # listen, critique, fill gaps
+│       ├── QUALITY-CHECKLIST.md    # self-review gate, economy checks
+│       ├── RELATED-SKILLS.md       # links to external gamedev skills
+│       └── EXAMPLE-GDD.md          # finished Lite example
 ├── .claude-plugin/                 # Claude Code plugin + marketplace manifests
 ├── scripts/install.sh              # multi-agent installer
 ├── assets/                         # logo and banner
@@ -301,7 +343,7 @@ claude plugin validate . --strict && bash -n scripts/install.sh
 
 ## 🇮🇩 Bahasa Indonesia
 
-**snowman** adalah skill untuk agent AI (Claude Code, Codex, OpenCode, Gemini CLI, Copilot, dan lainnya) yang membuat PRD terstruktur dan siap diimplementasikan.
+**snowman** berisi skill untuk agent AI (Claude Code, Codex, OpenCode, Gemini CLI, Copilot, dan lainnya): `write-prd` untuk PRD terstruktur yang siap diimplementasikan, dan `write-gdd` untuk Game Design Document.
 
 **Install cepat:**
 
@@ -319,6 +361,8 @@ npx skills add hermasyp/snowman
 6. 💾 menyimpan ke `docs/prd/<slug>-prd.md`.
 
 Heading PRD tetap dalam bahasa Inggris supaya konsisten untuk agent, sedangkan isinya mengikuti bahasa yang kamu pakai.
+
+**Untuk game:** mulai dengan `/write-gdd` (GDD jadi sumber kebenaran desain), lalu `/write-prd` untuk PRD induk, PRD kontrak, dan satu PRD per vertical slice. PRD merujuk aturan GDD seperti `cafe-gdd#GD-004` tanpa menyalinnya.
 
 ## 📜 License
 

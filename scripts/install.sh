@@ -16,7 +16,7 @@
 set -euo pipefail
 
 REPO_URL="https://github.com/hermasyp/snowman.git"
-SKILLS=("write-prd")
+SKILLS=("write-prd" "write-gdd")
 
 agents=()
 scope=""
@@ -155,4 +155,4 @@ fi
 echo "Installed (${mode}):"
 printf '  %s\n' "${installed[@]}"
 echo
-echo "Restart your agent, then try:  /write-prd <describe your feature>"
+echo "Restart your agent, then try:  /write-gdd <describe your game>  or  /write-prd <describe your feature>"

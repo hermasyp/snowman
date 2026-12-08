@@ -1,10 +1,22 @@
 {
   "name": "snowman",
   "version": "1.0.0",
-  "description": "Agent skill for writing structured, implementation-ready PRDs: interview, brief, PRD.md, self-review.",
-  "author": { "name": "hermasyp", "url": "https://github.com/hermasyp" },
+  "description": "Agent skills for structured, implementation-ready product docs: write-prd for PRDs (single or linked) and write-gdd for game design documents.",
+  "author": {
+    "name": "hermasyp",
+    "url": "https://github.com/hermasyp"
+  },
   "homepage": "https://github.com/hermasyp/snowman",
   "repository": "https://github.com/hermasyp/snowman",
   "license": "MIT",
-  "keywords": ["prd", "product-requirements", "spec", "planning", "skills", "agent-skills"]
+  "keywords": [
+    "prd",
+    "product-requirements",
+    "gdd",
+    "game-design",
+    "spec",
+    "planning",
+    "skills",
+    "agent-skills"
+  ]
 }
