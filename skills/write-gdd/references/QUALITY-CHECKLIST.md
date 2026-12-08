@@ -1,14 +1,21 @@
 # Quality Checklist
 
-Run every item against the draft in step 5 of `write-gdd`. Items about sections outside your mode are skipped. The *Economy* group applies whenever section 4 lists a currency with a sink; the *Update* group applies when an existing GDD was changed. For each failure, fix the draft; when a fix needs the user, add an Open Question. The draft passes when every item is ✅ or covered by an Open Question.
+Run every item against the draft in step 5 of `write-gdd`. Items about sections outside your mode are skipped. A Concept GDD runs only the *Concept* group and the *Language* group. The *Economy* group applies whenever section 4 lists a currency with a sink; the *Update* group applies when an existing GDD was changed. For each failure, fix the draft; when a fix needs the user, add an Open Question. The draft passes when every item is ✅ or covered by an Open Question.
+
+## Concept (Concept GDD only)
+
+- [ ] It contains exactly the Concept sections of the Mode map.
+- [ ] Section 1 offers 2–3 options `C-1`…`C-3`, each with a fantasy, a loop, a reference game, and a rough scope and session length; one is Recommended with a reason.
+- [ ] `Q-1` "Choose a concept" is Blocking, and nothing beyond the options is invented (no rules, numbers, or milestones).
+- [ ] The request is recorded as `DEC-1` with source `request`.
 
 ## Structure
 
 - [ ] The mode matches the rule in step 3 of `SKILL.md` (Micro, then Full, then Lite), and the draft contains exactly the sections the Mode map lists, with no `>` guidance lines left.
 - [ ] The file is within its mode's length range, or the extra length is rules, worked checks, and MVP content rather than prose.
 - [ ] The vision is three sentences, and there are 2–4 pillars (Micro: one).
-- [ ] Every MVP feature serves at least one pillar, and each pillar's promise holds under the rules as written.
-- [ ] A Concept GDD offers 2–3 options with one Recommended, has a Blocking `Q-1` "Choose a concept", and invents nothing beyond the options.
+- [ ] Every MVP feature serves at least one pillar.
+- [ ] For each pillar, the degenerate strategy that would break it (mashing, turtling, idling, buying one thing only) is named, and the rules' numbers show it loses.
 
 ## Rules and IDs
 
@@ -18,10 +25,13 @@ Run every item against the draft in step 5 of `write-gdd`. Items about sections 
 
 ## Sources and decisions
 
-- [ ] Every number, timeframe, price, rate, and engine version carries `[user]`, `[code: <path>]`, or `(A-n)` at its first use; a value that matches a project file carries `[code: <path>]`.
+- [ ] Every number, timeframe, price, rate, and engine version carries `[user]`, `[code: <path>]`, or `(A-n)` at its first use (a column-header or caption tag covers a table column); `[code]` always names its path; a value that matches a project file carries `[code: <path>]`.
+- [ ] Every derived number (an average, a total, a rate) shows how it was derived where it first appears.
 - [ ] Everything the user stated (request, Listen reply, critique answers, rounds) is a `DEC-n` with its source, and appears in the brief's `Decided:` line, not as an assumption.
 - [ ] Every design choice you made, numeric or not (genre, setting, fantasy, a rule), is an `A-n` row, and every `(A-n)` tag points to a row that states that value.
-- [ ] Each question round had at most 5 questions, and critique items were answered on their own.
+- [ ] Each question round had at most 5 questions, and critique items were answered on their own; in an unattended run, each critique item is its own `A-n` row quoting the concern and the fix.
+- [ ] An unattended fix that defers or removes something the user asked for, or supersedes an Approved rule, has a Blocking Open Question.
+- [ ] The engine and version are a decision, a `[code: <path>]` fact, or an assumption; never `TBD` outside a Concept GDD.
 
 ## Core loop
 
@@ -32,8 +42,10 @@ Run every item against the draft in step 5 of `write-gdd`. Items about sections 
 ## Economy (when section 4 lists a currency with a sink)
 
 - [ ] Every currency has at least one source and one sink, and the table gives amounts and costs with tags.
-- [ ] The worked check in 4.1 computes income per session at each stage from the table's numbers, and the first purchase is affordable within the target time.
-- [ ] Every purchase with a gameplay effect pays off: the limit it relieves is actually reached at that stage (worked from the numbers), and it earns back its cost within the sessions stated. A purchase that lowers income or relieves nothing is redesigned or moved to Later.
+- [ ] 4.1 declares one capacity model (throughput is the slowest step's rate; customers are lost above a stated load) as an assumption row, and every payoff uses it.
+- [ ] The worked check computes income per session at each stage by summing every source in the table, using only MVP sources for MVP pacing; the first purchase is affordable within the target time.
+- [ ] Every purchase with a gameplay effect pays off as marginal income (with it minus without it) minus running costs, against its price plus any prerequisite, with the sessions to break even. A purchase that lowers income, relieves nothing, or pays off only because it raises demand is redesigned or moved to Later.
+- [ ] A hire or machine is at least as fast as what it replaces, or the freed player time is shown being used.
 - [ ] The player has at least one income lever besides playing longer.
 - [ ] No currency piles up with nothing left to buy before the MVP's content runs out, or the pile-up is an Open Question.
 - [ ] The simulation script is specified with its inputs, outputs, and the question it answers.
@@ -42,7 +54,8 @@ Run every item against the draft in step 5 of `write-gdd`. Items about sections 
 ## Content and data
 
 - [ ] Every content table has a `key` column of unique snake_case keys, and every unlock condition refers to something that exists.
-- [ ] Every pool a reward rule draws from has entries at every unlock stage, including the very first session.
+- [ ] Every reward rule can be filled at every unlock stage from the first session: for each tier or rarity it can roll, entries at least equal the offer size after owned and duplicate items are removed, and a fallback is stated for an empty tier.
+- [ ] A rule that rewards each of something (each regular, each boss, each level) has a table row for each one.
 - [ ] The MVP content rows match the MVP scope in section 6.
 
 ## Scope, assets, and technical rules
@@ -54,18 +67,18 @@ Run every item against the draft in step 5 of `write-gdd`. Items about sections 
 
 ## Related skills
 
-- [ ] When section 8.1 is present, every GDD section that has a matching skill in `RELATED-SKILLS.md` for this game's genre and engine is named there, by name and link; when the engine version differs from the version those skills target, 8.1 says so.
+- [ ] When section 8.1 is present, it names the most relevant matching skills from `RELATED-SKILLS.md` for this game's genre and engine (up to about eight), by name and link, including any genre skill that matches; when the engine version differs from the version those skills target, 8.1 says so.
 - [ ] No text is copied from an external skill collection; any adapted passage names its source and licence (Apache-2.0 for awesome-gamedev-agent-skills).
 
 ## Milestones
 
 - [ ] Every milestone produces something playable or testable, with an observable "done when" check.
-- [ ] The first milestone plays the core loop end to end, however rough.
+- [ ] The first milestone plays the innermost loop end to end, however rough (one customer served, one combat won, one song played).
 
 ## Update (when an existing GDD was changed)
 
 - [ ] `Version` is bumped and the Changelog lists every section added or changed.
-- [ ] Every existing `GD`, `DEC`, and `A` row keeps its meaning and tag type; changes are new rows, with the old ones marked `superseded by <ID>`.
+- [ ] Every existing `GD`, `DEC`, and `A` row keeps its meaning; changes are new rows, with the old ones marked `superseded by <ID>`. A tag changed only by upgrading to `[code: <path>]` when a project file confirms the value, with a Changelog entry.
 - [ ] A Status change from Approved was asked for, or (unattended) is reported in the hand-off.
 - [ ] Sections the update did not touch are unchanged; their failures are Open Questions.
 - [ ] When the change touches the economy, 4.1 was rerun with the new numbers.

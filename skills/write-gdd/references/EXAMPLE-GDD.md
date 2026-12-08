@@ -24,6 +24,11 @@ A finished Lite GDD for a fictional management game, Laundry Lane, showing the b
 - **P-2:** Small decisions often: something worth doing every few seconds.
 - **P-3:** Your shop, your style: what you place changes both the look and the flow.
 
+**Pillar check:**
+- P-1: ignoring customers costs only coins (GD-002); the day still ends normally.
+- P-2: idling earns 0 coins against about 85 a day when serving (4.1), so waiting is never the best move.
+- P-3: placing nothing leaves patience at 60 s (GD-008), which loses customers once the level-3 queue builds (4.1).
+
 ## 2. Core Loop
 
 ```
@@ -73,6 +78,8 @@ Customers create the steady rush behind P-2; patience keeps it cozy rather than 
 
 **Progression curve:** Reputation rises by one per customer served. Level 2 at 20 served and level 3 at 50 (A-4); the arrival interval drops from 20 s to 16 s to 12 s (A-4), and each level unlocks content (section 5).
 
+**Capacity model:** throughput is the slowest machine's rate, and customers beyond that throughput in a day are lost (A-7).
+
 **Upgrade pressure points:**
 - At level 3 customers arrive every 12 s but one washer finishes a basket every 15 s, so a queue builds: the second washer relieves it.
 - Patience runs short as the queue grows: decor buys back up to 20 s.
@@ -84,7 +91,7 @@ Customers create the steady rush behind P-2; patience keeps it cozy rather than 
 - **Target pacing:** first upgrade affordable within the first day (4 min) (A-5); level 3 reached on day 5 (A-5).
 - **Worked check, day 1:** about 10 arrivals in 210 s, about 9 served at an average of 9.5 coins (8 + 1.5 tip) ≈ 85 coins, above the 60-coin washer.
 - **Worked check, levels:** about 9 served on days 1–2 and about 12 a day once arrivals speed up at level 2 gives 50 served during day 5.
-- **Payoff, second washer:** at level 3 about 17 customers arrive in 210 s, but one washer finishes at most 14 baskets (210 / 15), so about 3 customers a day are lost to the queue. A second washer moves the bottleneck to the dryer (21 baskets a day), recovering those 3 × 9.5 ≈ 28 coins a day: the 60 coins come back in about 2 days.
+- **Payoff, second washer:** at level 3 about 17 customers arrive in 210 s (210 / 12), but one washer finishes at most 14 baskets (210 / 15), so about 3 customers a day are lost (A-7). With a second washer the dryer becomes the slowest step at 21 baskets, so all 17 are served: marginal income 3 × 9.5 ≈ 28 coins a day, no running cost, and the 60 coins come back in about 2 days.
 - **Payoff, decor:** each lost customer costs about 9.5 coins; a 20-coin plant pays back once it saves 2 customers, which the extra 5 s of patience does on a busy level-3 day.
 - **Long-term sink:** all MVP upgrades are affordable by about day 6 (A-5), after which coins pile up; the second shop in Later is the intended sink (Q-2).
 - **Simulation script:** inputs: arrival interval per level, cycle and fold times, patience, prices, costs, day length; outputs: coins per day, customers lost, idle time per machine, day on which each upgrade becomes affordable; question: "Does a player who buys the cheapest useful upgrade each day reach level 3 by day 5 without losing more than 2 customers a day (A-5)?"
@@ -164,6 +171,7 @@ Customers create the steady rush behind P-2; patience keeps it cozy rather than 
 | A-4 | Assumption | Levels at 20 and 50 served; arrival interval 20, 16, 12 s. | agent |
 | A-5 | Assumption | Pacing: first upgrade on day 1, level 3 on day 5, all MVP upgrades by day 6, at most 2 lost customers per day, simulation within 10%. | agent |
 | A-6 | Assumption | 16×16 pixel tiles. | agent |
+| A-7 | Assumption | Capacity model: throughput is the slowest machine's rate; customers beyond it in a day are lost. | agent |
 
 | ID | Question | Owner | Blocking? |
 |---|---|---|---|

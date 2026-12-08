@@ -22,10 +22,11 @@ Reference games are answers: "like Restaurant City" tells you genre, perspective
 Reflect the loop back as a text diagram, then give an honest read. Number each concern `K-1`…`K-5`, give your suggested fix, and let the user accept or reject each one ("K1 yes, K2 no"):
 
 - **Boring spots**: a loop step with no decision or no feedback, a wait with nothing to do, rewards that stop growing.
+- **No decision**: a feature the player only watches or collects from (a visit that just pays out, a button that is always right to press).
 - **Too big**: features that will not fit the stated time, team, or experience; suggest what moves to Later.
 - **Collisions**: two rules or pillars that pull against each other (cozy pacing vs a hard fail state).
 - **No reason to return**: nothing unlocks, changes, or accumulates between sessions.
-- **Unclear economy**: a currency with a source but no sink, a sink nothing pays for, a purchase that relieves nothing, or income the player cannot influence.
+- **Unclear economy**: a currency with a source but no sink, a sink nothing pays for, a purchase that relieves nothing or pays off only by raising demand, or income the player cannot influence.
 
 ```
 K-1 Too big: friend visits need a server. Fix: local NPC cafés in the MVP, online visits Later. Accept?

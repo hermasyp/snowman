@@ -22,19 +22,25 @@ Done when you can state in two lines what exists today (an empty folder, a proto
 The design belongs to the user. Hear it in their words before shaping it. Read [`references/INTERVIEW-GUIDE.md`](references/INTERVIEW-GUIDE.md) for the three phases and the question bank:
 
 1. **Listen** (round 0): ask the user to describe the game and its core loop in their own words, in one message of open questions. Reference games ("like Restaurant City") count as an answer.
-2. **Critique**: reflect the loop back as a short text diagram, then name at most five concerns as `K-1`…`K-5`, each with a suggested fix the user accepts or rejects ("K1 yes, K3 no"): boring spots, scope too big for the stated time or team, rules or pillars that collide, no reason to come back, and income the player cannot influence. Critique items stand on their own; they are never mixed into a question round.
+2. **Critique**: reflect the loop back as a short text diagram, then name at most five concerns as `K-1`…`K-5`, each with a suggested fix the user accepts or rejects ("K1 yes, K3 no"): boring spots, features with no decision in them, scope too big for the stated time or team, rules or pillars that collide, no reason to come back, and income the player cannot influence. Critique items stand on their own; they are never mixed into a question round.
 3. **Fill gaps**: rounds of at most 5 numbered multiple-choice questions, one option marked **(Recommended)**, answered like `1A 2C`. A sixth question waits for the next round. Use the harness's structured question tool when it has one; otherwise use the text format.
 
 **Decisions and assumptions.** Whatever the user states, in the original request, the Listen reply, a critique answer, or a round, is a decision `DEC-n` with its source (`request`, `round 0`, `critique`, `round n`), and the GDD tags it `[user]`. Whatever you choose, numbers and design choices alike (genre, setting, fantasy, a rule), is an assumption `A-n`.
 
-**Unattended runs.** When the user says "just write it" or no one can answer, take your Recommended option for each open decision as an `A-n` and continue. One exception: when the request settles **neither the core loop nor the player fantasy** ("a game about cats"), do not invent a game. Write a **Concept GDD**: Micro sections only, Status Draft, section 1 offering 2–3 concept options (one line of fantasy and loop each, one marked Recommended), and a Blocking `Q-1` "Choose a concept". Then go to step 6.
+**Unattended runs.** When the user says "just write it" or no one can answer, take your Recommended option for each open decision as an `A-n` and continue:
+
+- Each critique item becomes its own `A-n` row that quotes the concern and the fix, so a reader can undo it.
+- A fix that defers or removes something the user explicitly asked for, or that supersedes an Approved rule, also gets a Blocking Open Question, so the user decides.
+- The engine is an assumption too: from the project files when they exist, otherwise a stated default for the target platform, with a non-blocking Open Question. `TBD` is for a Concept GDD only.
+
+One exception: when the request settles **neither the core loop nor the player fantasy** ("a game about cats"), do not invent a game. Write a **Concept GDD** with the Concept sections in the template's Mode map: concept options `C-1`…`C-3`, each with a fantasy, a loop, a reference game, and a rough scope and session length, one marked Recommended, and a Blocking `Q-1` "Choose a concept". Then run step 5 with the checklist's Concept group, and go to step 6.
 
 Done when the **readiness gate** passes, each item settled by a decision or a recorded assumption:
 
 - [ ] Vision: genre, player fantasy, and audience
 - [ ] Core loop, as a sequence of player actions and rewards
 - [ ] MVP scope and what waits for later
-- [ ] Engine and platform (or `TBD` with an Open Question)
+- [ ] Engine and platform (a decision or an assumption; `TBD` only in a Concept GDD)
 
 ## 3. Confirm the brief
 
@@ -66,14 +72,19 @@ Done when the user confirms the brief or their corrections are applied (unattend
 Fill [`references/GDD-TEMPLATE.md`](references/GDD-TEMPLATE.md), keeping only the sections its Mode map lists. For the shape of a finished GDD, read [`references/EXAMPLE-GDD.md`](references/EXAMPLE-GDD.md); its numbers belong to its fictional game, so take its structure and take your values from this one.
 
 - **Rules have IDs**: every design rule is one sentence with a `GD-nnn` ID, stating behaviour the player can observe ("A customer leaves after waiting 30 s"). Data formats, file layouts, and code structure belong in section 8, not in rules. Every keyword a content table uses (a status, a card type) is defined by a rule.
-- **Sourced values**: tag every number, timeframe, price, rate, and engine version at its first use: `[user]`, `[code: <path>]`, or `(A-n)`. Every `(A-n)` points to an assumption row that states the value.
-- **Pillars that bite**: each pillar's promise holds under the rules as written ("mashing never wins" needs a rule that makes mashing lose).
-- **Data as tables**: content (items, menus, upgrades, customer types) goes in tables with a stable key per row, so it can become JSON or engine resources without reinterpretation. Every pool a reward rule draws from has entries at every unlock stage.
-- **Economy that pays off**: whenever section 4 lists a currency with a sink, fill the balancing check in 4.1. It shows not only that each purchase is affordable in time, but that it pays off: the limit it relieves is actually reached at that stage, and the purchase earns back its cost. The player has at least one way to raise income besides playing longer. Specify a small simulation script (its inputs, outputs, and the question it answers) for the implementation to build before tuning.
+- **Sourced values**: tag every number, timeframe, price, rate, and engine version at its first use: `[user]`, `[code: <path>]` (always with the path), or `(A-n)`. Every `(A-n)` points to an assumption row that states the value. In a table, a tag in the column header or caption covers the column. A derived number (an average, a total) shows how it was derived the first time it appears.
+- **Pillars that bite**: for each pillar, name the degenerate strategy that would break it (mashing, turtling, idling, buying one thing only) and show with the rules' numbers that it loses.
+- **Data as tables**: content (items, menus, upgrades, customer types) goes in tables with a stable key per row, so it can become JSON or engine resources without reinterpretation. Every reward rule can be filled at every unlock stage, starting from the first session: for each tier or rarity it can roll, enough entries for the offer size after owned and duplicate items are removed, plus a stated fallback for an empty tier. A rule that rewards each of something (each regular, each boss) has a row for each one.
+- **Economy that pays off**: whenever section 4 lists a currency with a sink, fill the balancing check in 4.1:
+  - Declare one **capacity model** as an assumption row: throughput is the slowest step's rate, and customers are lost above a stated load (for example 85%).
+  - The **worked check** sums every income source in the table, and MVP pacing uses only MVP sources.
+  - Each purchase's **payoff** is its marginal income (income with it minus income without it, under that model) minus its running costs, against its price plus any prerequisite it needs; state the sessions to break even. A hire or machine is at least as fast as what it replaces, or the freed player time is shown being used.
+  - Demand that rises because of a purchase is a design choice for the critique, not a payoff.
+  - The player has at least one way to raise income besides playing longer. Specify a small simulation script (its inputs, outputs, and the question it answers) for the implementation to build before tuning.
 - **Free assets first**: art and audio sources favour free or open-licence packs; every source names its licence.
 - Fixed vocabulary stays in English: headings, ID prefixes, table headers, enumerated values. Everything else is in the user's language.
 
-**Point to related skills (optional).** Once the sections are drafted, read [`references/RELATED-SKILLS.md`](references/RELATED-SKILLS.md) and fill the template's 8.1 table with the skills that match this game's genre, sections, and engine, by name and link only. Skip it when the user declines or none match.
+**Point to related skills (optional).** Once the sections are drafted, read [`references/RELATED-SKILLS.md`](references/RELATED-SKILLS.md) and fill the template's 8.1 table with the most relevant skills (up to about eight) for this game's genre, sections, and engine, by name and link only. Skip it when the user declines or none match.
 
 Done when every section in the mode is filled or reads `N/A: <reason>`.
 
@@ -88,7 +99,7 @@ Write to `docs/gdd/<slug>-gdd.md` (creating `docs/gdd/` if needed), where `<slug
 **Updating** an existing GDD:
 
 - Bump `Version` and add a Changelog row listing every section added or changed.
-- Keep every existing `GD`, `DEC`, and `A` row's meaning and tag type. A changed rule or value gets a new row; the old one is marked `superseded by <ID>`. Numbers are never reused, so PRDs that cite them stay valid.
+- Keep every existing `GD`, `DEC`, and `A` row's meaning. A changed rule or value gets a new row; the old one is marked `superseded by <ID>`. Numbers are never reused, so PRDs that cite them stay valid. A tag may only be upgraded to `[code: <path>]` when a project file confirms the value, with a Changelog entry.
 - When the Status was Approved, ask before setting it back to Draft (unattended: set it to Draft and say so in the hand-off).
 - Fix checklist failures in the sections this update touches. Record failures elsewhere as Open Questions instead of rewriting those sections.
 - When the change touches the economy, rerun 4.1 with the new numbers.
