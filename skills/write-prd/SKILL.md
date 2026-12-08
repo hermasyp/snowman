@@ -28,7 +28,15 @@ For brownfield work, also take an **inventory** of what exists, because the PRD 
 
 Prefer mechanisms that already exist (the project's flag convention, its mailer, its logger) over new ones. A new setting, allow-list, or flag names where it is stored and who manages it.
 
-Done when you can state in two lines what the product is today (or that it does not exist) and which stack it runs on, and, for brownfield, the inventory is written down.
+**Linked documents.** When `docs/prd/` or `docs/gdd/` already holds documents, read each one's metadata table (title, Status, Mode, `parent`, `depends_on`, `source_docs`) and place this PRD in that map:
+
+- **Child**: it details part of an existing PRD; set `parent` to that PRD's stem.
+- **Parent**: existing PRDs detail parts of what this one covers; they keep pointing to it.
+- **Standalone**: neither; the PRD carries none of the link fields.
+
+Also note which PRDs must be agreed before this one (`depends_on`) and which design documents it draws on (`source_docs`, such as a GDD). Ask the user when the request and the metadata leave the place unclear.
+
+Done when you can state in two lines what the product is today (or that it does not exist) and which stack it runs on, and, for brownfield, the inventory is written down; and, when other documents exist, this PRD's place among them is settled.
 
 ## 2. Interview
 
@@ -37,6 +45,8 @@ Facts come from the environment; decisions come from the user. Ask only what the
 Read [`references/INTERVIEW-GUIDE.md`](references/INTERVIEW-GUIDE.md) and follow its question format and question bank. In short: rounds of at most 5 numbered questions, lettered options with one marked **(Recommended)**, shorthand answers like `1A 2C`, and questions that depend on an unanswered one wait for a later round. When the harness has a structured question tool (clickable multiple-choice cards, such as `AskUserQuestion` in Claude Code), ask each round through it, fitted to its limits as the guide describes; otherwise use the text format.
 
 Record every answer the user gives as a decision `DEC-n` with its round, so the PRD keeps an audit trail of what the user actually said. An option the user picks becomes a `DEC` that states its full value (the number, the rule), and the PRD tags that value `[user]`. When the user accepts your assumptions wholesale ("the rest is fine"), those rows stay `A-n` and their Source becomes `accepted, round <n>`.
+
+For a child PRD, read the parent's section 13 and the `source_docs` first. A decision already settled there is a fact here: cite it as `<parent-stem>#DEC-n` (or `<gdd-stem>#GD-nnn`) and ask only what those documents leave open.
 
 When the user says "just write it", skips questions, or no one is available to answer (an unattended run), take your Recommended option for each open decision, record each one as an assumption `A-n`, show the brief, and continue to the draft without waiting for confirmation.
 
@@ -86,7 +96,7 @@ Scope the PRD to what the user asked for. Prerequisites that do not exist yet (s
 
 Write for the implementer:
 
-- **Sourced**: tag every number, timeframe, named standard (RFC, WCAG), vendor, environment, and infrastructure noun at its first use with where it came from: `[user]`, `[code]`, or the assumption that proposes it `(A-n)`. `[code]` is for what you can quote from a file you read (code or docs); anything you infer from it is `(A-n)`. Every `(A-n)` tag points to an assumption row that states that value. Infrastructure the inventory did not find is either built in this PRD or proposed as an assumption. Engineering defaults you propose can share an assumption row per topic (limits, timeouts), up to five values per row.
+- **Sourced**: tag every number, timeframe, named standard (RFC, WCAG), vendor, environment, and infrastructure noun at its first use with where it came from: `[user]`, `[code]`, the assumption that proposes it `(A-n)`, or the document that owns it `[<stem>#<ID>]`. `[code]` is for what you can quote from a file you read (code or docs); anything you infer from it is `(A-n)`. Every `(A-n)` tag points to an assumption row that states that value. Infrastructure the inventory did not find is either built in this PRD or proposed as an assumption. Engineering defaults you propose can share an assumption row per topic (limits, timeouts), up to five values per row.
 - **Measurable**: a number, a threshold, or an observable behaviour in place of adjectives like fast, easy, intuitive, robust, user-friendly, or seamless.
 - **One outcome per criterion**: each acceptance criterion has one Given scenario and names one response (an API status, a message, or a screen state; an API response and a screen state are two) and at most one persisted effect (nothing saved, one email queued), all in the user's language. A criterion with more becomes two criteria. Pick one response for "caller may not see this resource" (404 hides existence, so prefer it) and use it everywhere new. When today's behaviour is unknown, the first step adds a characterization test that records it, and the criterion cites that test.
 - **Sized stories**: a story with more than six acceptance criteria, or one that adds more than two interfaces, is split. The 401, 404, and flag-off criteria of an interface count once, outside the six. Every story's actor is a product user; logging, metrics, and other instrumentation are requirements (FR or NFR), not stories.
@@ -95,6 +105,7 @@ Write for the implementer:
 - **Tracer bullets** in the Implementation Plan: each step is a thin vertical slice through every layer it touches (data, logic, interface, test), demoable on its own, sized for one focused session. Order steps so each step's acceptance criteria can be verified with only that step and earlier ones. A Never boundary or privacy rule about a code path (memory use, redaction, authorization) holds from the first step that creates that path. A story that fits one session is one step.
 - **Boundaries** are explicit: non-goals `NG-` say what will not be built, and Agent Boundaries say what an implementing agent always does, asks first about, and never does.
 - Requirements describe behaviour and contracts. File paths, code, and exact schemas stay out; name a module, entity, or endpoint when that makes a decision precise.
+- **Referenced, not copied**: a fact another PRD or GDD owns (a parent decision, a design rule, a contract field) appears here as its `<stem>#<ID>` reference, with at most a few words of paraphrase beside it, so changing it stays a one-place edit.
 
 Done when every section in your mode is filled or reads `N/A: <reason>`.
 
@@ -126,7 +137,12 @@ Reply with:
 
 1. The file path.
 2. A three-line summary: problem, MVP, number of stories and phases.
-3. Blocking Open Questions, if any.
-4. The next step: "Start Phase 1 of the Implementation Plan in a fresh session, pointing the agent at this PRD."
+3. When `docs/prd/` or `docs/gdd/` holds other documents, the project's document map, one row per document:
+
+   | Document | Type | Mode | Status | parent | depends_on |
+   |---|---|---|---|---|---|
+
+4. Blocking Open Questions, if any.
+5. The next step: "Start Phase 1 of the Implementation Plan in a fresh session, pointing the agent at this PRD." When a document in `depends_on` is not yet Approved, the next step is to agree on that document first.
 
 Stop there. The PRD is the deliverable.

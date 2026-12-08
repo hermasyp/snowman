@@ -1,12 +1,12 @@
 # Quality Checklist
 
-Run every item against the draft in step 5 of `write-prd`. Items marked *(Lite/Full)* are skipped in Micro; items about any section outside your mode are skipped too. For each failure, fix the draft. If a fix needs information only the user has, add an Open Question `Q-n` and mark the gap `TBD`. The draft passes when every item is either ✅ or covered by an Open Question.
+Run every item against the draft in step 5 of `write-prd`. Items marked *(Lite/Full)* are skipped in Micro; items about any section outside your mode are skipped too. The *Linked documents* group applies only when the PRD has a `parent`, `depends_on`, or `source_docs` row, or cites another document. For each failure, fix the draft. If a fix needs information only the user has, add an Open Question `Q-n` and mark the gap `TBD`. The draft passes when every item is either ✅ or covered by an Open Question.
 
 The three **audits** (tag, input, order) are worked through line by line and printed as step 5 of `SKILL.md` describes (every line in Micro and Lite; failing lines plus counts in Full), with one Changelog line giving the counts.
 
 ## Sources
 
-- [ ] **Tag audit.** List every numeral, timeframe, named standard (RFC, WCAG), vendor, tool, environment name (staging, preview, production), and infrastructure noun (analytics, event log, log aggregation, queue, scheduler, cron, feature flag, cache, CI, test suite, on-call, pilot or internal workspace, role). Each one carries a source tag at its first use (`[user]`, `[code]`, or `(A-n)`), or is built by a story or Phase 0 step in this PRD. Every goal and guardrail names its data store, the query or tool that reads it, and where a ratio's denominator comes from.
+- [ ] **Tag audit.** List every numeral, timeframe, named standard (RFC, WCAG), vendor, tool, environment name (staging, preview, production), and infrastructure noun (analytics, event log, log aggregation, queue, scheduler, cron, feature flag, cache, CI, test suite, on-call, pilot or internal workspace, role). Each one carries a source tag at its first use (`[user]`, `[code]`, `(A-n)`, or a cross-document reference such as `[cafe-gdd#GD-004]`), or is built by a story or Phase 0 step in this PRD. Every goal and guardrail names its data store, the query or tool that reads it, and where a ratio's denominator comes from.
 - [ ] Every `[code]` claim cites a file read in step 1 and the words it quotes; inferences from code are `(A-n)`. Nothing the inventory did not find is tagged `[code]`.
 - [ ] Every `(A-n)` tag points to an assumption row that states that exact value; no row holds more than five values.
 - [ ] Every product rule the user did not state is an assumption `A-n`. Every user answer is a decision `DEC-n` with its round and full value, and that value is tagged `[user]`. Wholesale acceptance shows as `accepted, round <n>` in the Source column. Unattended runs: the single "No user decisions" line, no `DEC` IDs.
@@ -58,6 +58,12 @@ The three **audits** (tag, input, order) are worked through line by line and pri
 - [ ] *(Lite/Full)* When the feature moves money or produces bulk output, the failure-state table has a row for every terminal state, each with a detection mechanism, a role, and an action.
 - [ ] *(Lite/Full)* Bulk output (exports, batch jobs) has a memory or streaming bound that holds at the largest size the PRD allows.
 - [ ] *(Lite/Full)* When the PRD proposes cookie-based sessions, it covers CSRF; when it accepts webhooks, it covers signature checks and replays.
+
+## Linked documents
+
+- [ ] No fact owned by another PRD or GDD is restated here: it appears as a `<stem>#<ID>` reference, with at most a few words of paraphrase beside it.
+- [ ] Every cross-document reference names a file that exists in `docs/prd/` or `docs/gdd/` (`<stem>.md`) and an ID that exists in that file.
+- [ ] `parent`, `depends_on`, and `source_docs` name existing documents, and following `depends_on` from this PRD through the other PRDs never leads back to it.
 
 ## Language & scope
 

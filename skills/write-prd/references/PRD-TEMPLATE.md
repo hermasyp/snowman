@@ -2,9 +2,9 @@
 
 Copy the sections your mode needs (see the Mode map) into the PRD file. Replace each `<placeholder>` with a value from this project; placeholders carry no defaults. Delete every `>` guidance line once its section is filled. Keep the fixed vocabulary exactly as written, in English: headings, ID prefixes, table headers, and enumerated values (Draft, Micro, Lite, Full, P0, MUST, Low/Med/High, Yes/No). Write everything else in the user's language.
 
-**Source tags.** Tag every number, timeframe, named standard (RFC, WCAG), vendor, environment, and infrastructure noun at its first use: `[user]` (the user said it), `[code]` (found in the codebase or its docs), or `(A-n)` (you propose it; the assumption is in section 13).
+**Source tags.** Tag every number, timeframe, named standard (RFC, WCAG), vendor, environment, and infrastructure noun at its first use: `[user]` (the user said it), `[code]` (found in the codebase or its docs), or `(A-n)` (you propose it; the assumption is in section 13). When another document owns the value, its cross-document reference is the tag: `[cafe-gdd#GD-004]`.
 
-**IDs.** `G` goal, `NG` non-goal, `US` user story, `FR` functional requirement, `NFR` non-functional requirement, `DEC` user decision, `A` assumption, `D` dependency, `R` risk, `Q` open question. Numbers are never reused, even after an item is removed.
+**IDs.** `G` goal, `NG` non-goal, `US` user story, `FR` functional requirement, `NFR` non-functional requirement, `DEC` user decision, `A` assumption, `D` dependency, `R` risk, `Q` open question. Numbers are never reused, even after an item is removed. A bare ID (`FR-012`) means this document. An ID in another document is written `<stem>#<ID>`, where `<stem>` is that file's name without `.md`: `cafe-contracts-prd#FR-012`, `cafe-gdd#GD-004`.
 
 ## Mode map
 
@@ -47,6 +47,11 @@ Sections outside the mode are left out entirely; keep the original section numbe
 | Last updated | <YYYY-MM-DD> |
 | Mode | <Micro, Lite, or Full> |
 | Related | <links to designs, tickets, ADRs, or "none"> |
+| parent | <stem of the PRD this one details, e.g. `cafe-master-prd`> |
+| depends_on | <stems of PRDs that must be agreed first, e.g. `cafe-contracts-prd`> |
+| source_docs | <stems of design sources, e.g. `cafe-gdd`> |
+
+> `parent`, `depends_on`, and `source_docs` are optional: include a row only when it has a value. A standalone PRD has none of them.
 
 ## 1. Overview
 
