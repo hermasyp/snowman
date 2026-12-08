@@ -34,7 +34,7 @@ Prefer mechanisms that already exist (the project's flag convention, its mailer,
 - **Parent**: existing PRDs detail parts of what this one covers; they keep pointing to it.
 - **Standalone**: neither; the PRD carries none of the link fields.
 
-Also note which PRDs must be agreed before this one (`depends_on`) and which design documents it draws on (`source_docs`, such as a GDD). Ask the user when the request and the metadata leave the place unclear.
+Also note which PRDs must be agreed before this one (`depends_on`) and which design documents it draws on (`source_docs`, such as a GDD). Ask the user when the request and the metadata leave the place unclear. When the product spans several areas (design, assets, client, backend, admin), read [`references/MULTI-PRD-GUIDE.md`](references/MULTI-PRD-GUIDE.md) for the recommended document set and what each document owns.
 
 Done when you can state in two lines what the product is today (or that it does not exist) and which stack it runs on, and, for brownfield, the inventory is written down; and, when other documents exist, this PRD's place among them is settled.
 
@@ -82,7 +82,7 @@ Pick the mode by the first rule that matches:
 2. **Micro**: one story that changes existing behaviour, with no new entity, table, endpoint, or screen.
 3. **Lite**: everything else.
 
-The mode sets which sections the PRD contains and its length budget; the template's **Mode map** has both. Sections outside the mode are left out entirely.
+The mode sets which sections the PRD contains and its length budget; the template's **Mode map** has both. Sections outside the mode are left out entirely. For a PRD in a linked set, the multi-PRD guide shows where each kind of document usually lands; the rule above still decides.
 
 Done when the user confirms the brief or their corrections are applied and reconfirmed (unattended: when the brief is shown).
 
