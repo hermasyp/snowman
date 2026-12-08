@@ -128,6 +128,14 @@ Sections outside the mode are left out; keep the original numbers for the ones y
 - **Data:** <content from section 5 lives in <format> under <folder>; no magic numbers in scripts>
 - **Saves:** <where and in what format; offline-first unless decided otherwise>
 
+### 8.1 Related skills
+
+> Optional. Skills from `RELATED-SKILLS.md` that help implement this game's sections, by name and link only. Leave the section out when none apply.
+
+| GDD section | Skill | Use it when |
+|---|---|---|
+| <section> | [<skill-name>](<link>) | <the moment in implementation it helps> |
+
 ## 9. Milestones
 
 > Each milestone is something a person can play or test, with a check that says it is done.

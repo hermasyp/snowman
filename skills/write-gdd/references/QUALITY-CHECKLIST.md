@@ -44,6 +44,11 @@ Run every item against the draft in step 5 of `write-gdd`. Items about sections 
 - [ ] Every asset source names its licence; free or open-licence sources come first where they fit the style.
 - [ ] Technical rules name the engine, the folder structure, where data lives, and how game logic stays separate from scenes and UI.
 
+## Related skills
+
+- [ ] When section 8.1 is present, every GDD section that has a matching skill in `RELATED-SKILLS.md` for this game's engine is named there, by name and link.
+- [ ] No text is copied from an external skill collection; any adapted passage names its source and licence (Apache-2.0 for awesome-gamedev-agent-skills).
+
 ## Milestones
 
 - [ ] Every milestone produces something playable or testable, with an observable "done when" check.

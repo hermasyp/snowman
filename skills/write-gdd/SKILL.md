@@ -69,6 +69,8 @@ Fill [`references/GDD-TEMPLATE.md`](references/GDD-TEMPLATE.md), keeping only th
 - **Free assets first**: art and audio sources favour free or open-licence packs; every source names its licence.
 - Fixed vocabulary stays in English: headings, ID prefixes, table headers, enumerated values. Everything else is in the user's language.
 
+**Point to related skills (optional).** Once the sections are drafted, read [`references/RELATED-SKILLS.md`](references/RELATED-SKILLS.md) and fill the template's 8.1 table with the skills that match this game's sections and engine, by name and link only. Skip it when the user declines or none match.
+
 Done when every section in the mode is filled or reads `N/A: <reason>`.
 
 ## 5. Self-review
@@ -88,6 +90,7 @@ Reply with:
 1. The file path.
 2. A three-line summary: the game, the core loop, the MVP.
 3. Blocking Open Questions, if any.
-4. The next step: "Write the master PRD with `write-prd`, listing this GDD in `source_docs`, then one PRD per vertical slice. PRDs cite `GD-nnn` rules and never restate them."
+4. When section 8.1 lists related skills, a suggestion (not a requirement) to install them for implementation: `npx skills add gamedev-skills/awesome-gamedev-agent-skills`.
+5. The next step: "Write the master PRD with `write-prd`, listing this GDD in `source_docs`, then one PRD per vertical slice. PRDs cite `GD-nnn` rules and never restate them."
 
 Stop there. The GDD is the deliverable.
