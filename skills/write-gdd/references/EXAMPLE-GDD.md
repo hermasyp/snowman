@@ -48,7 +48,7 @@ Customers create the steady rush behind P-2; patience keeps it cozy rather than 
 
 ### 3.2 Machines and folding
 
-- **GD-004:** A washer cycle takes 15 s and a dryer cycle 15 s (A-1); each machine holds one basket.
+- **GD-004:** A washer cycle takes 15 s and a dryer cycle 10 s (A-1); each machine holds one basket.
 - **GD-005:** Folding a dried basket takes 5 s (A-1) at a folding table and is done by the player, not automatically.
 
 ### 3.3 Day and saving
@@ -77,11 +77,15 @@ Customers create the steady rush behind P-2; patience keeps it cozy rather than 
 - At level 3 customers arrive every 12 s but one washer finishes a basket every 15 s, so a queue builds: the second washer relieves it.
 - Patience runs short as the queue grows: decor buys back up to 20 s.
 
+**Income levers:** serving faster (shorter waits raise tips, GD-003), adding machines (more baskets per day), decor (fewer customers lost), and the folding table+ (shorter folds).
+
 ### 4.1 Balancing check
 
 - **Target pacing:** first upgrade affordable within the first day (4 min) (A-5); level 3 reached on day 5 (A-5).
 - **Worked check, day 1:** about 10 arrivals in 210 s, about 9 served at an average of 9.5 coins (8 + 1.5 tip) ≈ 85 coins, above the 60-coin washer.
 - **Worked check, levels:** about 9 served on days 1–2 and about 12 a day once arrivals speed up at level 2 gives 50 served during day 5.
+- **Payoff, second washer:** at level 3 about 17 customers arrive in 210 s, but one washer finishes at most 14 baskets (210 / 15), so about 3 customers a day are lost to the queue. A second washer moves the bottleneck to the dryer (21 baskets a day), recovering those 3 × 9.5 ≈ 28 coins a day: the 60 coins come back in about 2 days.
+- **Payoff, decor:** each lost customer costs about 9.5 coins; a 20-coin plant pays back once it saves 2 customers, which the extra 5 s of patience does on a busy level-3 day.
 - **Long-term sink:** all MVP upgrades are affordable by about day 6 (A-5), after which coins pile up; the second shop in Later is the intended sink (Q-2).
 - **Simulation script:** inputs: arrival interval per level, cycle and fold times, patience, prices, costs, day length; outputs: coins per day, customers lost, idle time per machine, day on which each upgrade becomes affordable; question: "Does a player who buys the cheapest useful upgrade each day reach level 3 by day 5 without losing more than 2 customers a day (A-5)?"
 
@@ -92,7 +96,7 @@ Customers create the steady rush behind P-2; patience keeps it cozy rather than 
 | key | Name | Cost | Cycle | Unlock |
 |---|---|---|---|---|
 | washer_basic | Washer | 60 (A-2) | 15 s | start (one owned) |
-| dryer_basic | Dryer | 60 (A-2) | 15 s | start (one owned) |
+| dryer_basic | Dryer | 60 (A-2) | 10 s | start (one owned) |
 | fold_table_pro | Folding table+ | 120 (A-2) | fold 3 s (A-2) | level 2 |
 
 ### 5.2 Decor
@@ -154,7 +158,7 @@ Customers create the steady rush behind P-2; patience keeps it cozy rather than 
 |---|---|---|---|
 | DEC-1 | Decision | Godot 4.3 on PC (Windows, macOS). | user, round 1 |
 | DEC-2 | Decision | No fail state: lost customers only cost coins. | user, round 1 |
-| A-1 | Assumption | Timings: day 4 min, arrival every 20 s, patience 60 s, wash 15 s, dry 15 s, fold 5 s, arrivals stop 30 s before close. | agent |
+| A-1 | Assumption | Timings: day 4 min, arrival every 20 s, patience 60 s, wash 15 s, dry 10 s, fold 5 s, arrivals stop 30 s before close. | agent |
 | A-2 | Assumption | Prices: service 8, tips 0–3 (student 0–2, office worker 1–3), machines 60, decor 20–40, folding table+ 120 with 3 s folds, office worker patience 45 s. | agent |
 | A-3 | Assumption | Decor adds 5 s patience each, capped at 20 s. | agent |
 | A-4 | Assumption | Levels at 20 and 50 served; arrival interval 20, 16, 12 s. | agent |

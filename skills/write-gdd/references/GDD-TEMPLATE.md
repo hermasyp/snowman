@@ -2,7 +2,7 @@
 
 Copy the sections your mode needs (see the Mode map) into the GDD file. Replace each `<placeholder>` with a value from this game; placeholders carry no defaults. Delete every `>` guidance line once its section is filled. Keep the fixed vocabulary in English: headings, ID prefixes, table headers, and enumerated values (Draft, Micro, Lite, Full, MVP, Later, Yes/No). Write everything else in the user's language.
 
-**Source tags.** Tag every number, timeframe, price, and rate at its first use: `[user]` (the user said it) or `(A-n)` (you propose it; the assumption is in section 10).
+**Source tags.** Tag every number, timeframe, price, rate, and engine version at its first use: `[user]` (the user said it), `[code: <path>]` (read from a project file, such as `project.godot` or `data/items.json`), or `(A-n)` (you propose it; the assumption is in section 10).
 
 **IDs.** `P` pillar, `GD` design rule (`GD-001`), `M` milestone, `DEC` user decision, `A` assumption, `Q` open question. Numbers are never reused, even after an item is removed, because PRDs cite them as `<this-file-stem>#GD-004`.
 
@@ -18,13 +18,14 @@ Copy the sections your mode needs (see the Mode map) into the GDD file. Replace 
 | 5 Content & Data | | ✓ (MVP rows) | ✓ (all rows) |
 | 6 Scope | ✓ | ✓ | ✓ |
 | 7 Art, Audio & Asset Sources | | ✓ | ✓ |
-| 8 Technical Rules | | ✓ | ✓ |
+| 8 Technical Rules | Build notes only | ✓ | ✓ |
+| 8.1 Related skills | optional | optional | optional |
 | 9 Milestones | ✓ (one) | ✓ | ✓ |
 | 10 Decisions, Assumptions & Open Questions | ✓ | ✓ | ✓ |
 | 11 Changelog | ✓ | ✓ | ✓ |
-| **Length** | ~40 lines | ~150 lines (1–3 pages) | as the game needs |
+| **Length** | ~60–90 lines | ~150–300 lines | as the game needs |
 
-Sections outside the mode are left out; keep the original numbers for the ones you include.
+Sections outside the mode are left out; keep the original numbers for the ones you include. Length counts the whole file; over the range, trim prose and post-MVP content rows before rules, worked checks, or decisions. A **Concept GDD** (vague request, no one to answer) uses the Micro sections, with section 1 offering 2–3 concept options and a Blocking `Q-1` "Choose a concept".
 
 ---
 
@@ -84,11 +85,15 @@ Sections outside the mode are left out; keep the original numbers for the ones y
 
 **Upgrade pressure points:** <the moments the player feels a limit (queue too long, too few seats) and the upgrade that relieves it>
 
+**Income levers:** <what the player can do, besides playing longer, to earn more: faster service, more seats, better-paying items>
+
 ### 4.1 Balancing check
 
 > For simulation, tycoon, and management games. Fill the targets, then specify the simulation script the implementation builds first.
 
 - **Target pacing:** <time to first upgrade, time to unlock the next tier, coins per minute at each stage, with tags>
+- **Worked check:** <the arithmetic from the tables: income per session at each stage, and when each purchase becomes affordable>
+- **Payoff:** <for each purchase with a gameplay effect: the limit it relieves is reached at that stage (customers lost, queue length, idle time, worked from the numbers), and the sessions it takes to earn back its cost. A purchase that relieves nothing is redesigned or moved to Later.>
 - **Simulation script:** inputs <prices, costs, customer rate, service time, session length>, outputs <coins over time, time to each unlock, idle time>, question it answers <"Can a player afford the second counter within 10 minutes (A-n)?">
 
 ## 5. Content & Data
@@ -128,6 +133,12 @@ Sections outside the mode are left out; keep the original numbers for the ones y
 - **Data:** <content from section 5 lives in <format> under <folder>; no magic numbers in scripts>
 - **Saves:** <where and in what format; offline-first unless decided otherwise>
 
+**Build notes** (Micro uses only these three lines in place of the list above):
+
+- **Target:** <engine, version, and export target, e.g. HTML5 for a jam page>
+- **Biggest technical risk:** <the one thing most likely to break the build, e.g. audio sync, web export, input latency, and how to check it early>
+- **Key asset:** <the one asset the game cannot ship without, its source, and its licence>
+
 ### 8.1 Related skills
 
 > Optional. Skills from `RELATED-SKILLS.md` that help implement this game's sections, by name and link only. Leave the section out when none apply.
@@ -146,7 +157,7 @@ Sections outside the mode are left out; keep the original numbers for the ones y
 
 ## 10. Decisions, Assumptions & Open Questions
 
-> `DEC`: settled by the user (source: round). `A`: proposed by you; each row states every value its tags stand for. With no user answers, write `No user decisions: unattended run.` above the table.
+> `DEC`: what the user stated, with its source: `request`, `round 0` (Listen), `critique`, or `round n`. `A`: what you chose, numbers and design choices alike (genre, setting, a rule); each row states every value its tags stand for. A row that changes in an update keeps its ID and gets `superseded by <ID>`. In an unattended run, write `No interview answers: unattended run; DEC rows come from the request.` above the table.
 
 | ID | Type | Statement | Source |
 |---|---|---|---|

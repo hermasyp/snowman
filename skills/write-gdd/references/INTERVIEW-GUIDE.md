@@ -4,7 +4,7 @@ How to run step 2 of `write-gdd`. The design belongs to the user: hear it first,
 
 ## Phase 1: Listen
 
-Ask once, openly, in the user's language. Skip what the prompt already answers.
+Ask once, openly, in the user's language. Skip what the prompt already answers. This is round 0: everything the user tells you here, and everything in the original request, becomes a `DEC` row.
 
 ```
 Before I write anything, tell me the game in your own words:
@@ -19,15 +19,20 @@ Reference games are answers: "like Restaurant City" tells you genre, perspective
 
 ## Phase 2: Critique
 
-Reflect the loop back as a text diagram, then give an honest read. Name each concern with a suggested fix, phrased as a question the user can accept or reject:
+Reflect the loop back as a text diagram, then give an honest read. Number each concern `K-1`…`K-5`, give your suggested fix, and let the user accept or reject each one ("K1 yes, K2 no"):
 
 - **Boring spots**: a loop step with no decision or no feedback, a wait with nothing to do, rewards that stop growing.
 - **Too big**: features that will not fit the stated time, team, or experience; suggest what moves to Later.
 - **Collisions**: two rules or pillars that pull against each other (cozy pacing vs a hard fail state).
 - **No reason to return**: nothing unlocks, changes, or accumulates between sessions.
-- **Unclear economy**: a currency with a source but no sink, or a sink nothing pays for.
+- **Unclear economy**: a currency with a source but no sink, a sink nothing pays for, a purchase that relieves nothing, or income the player cannot influence.
 
-Keep it to the 3–5 concerns that matter most. Accepted fixes become `DEC-n` rows.
+```
+K-1 Too big: friend visits need a server. Fix: local NPC cafés in the MVP, online visits Later. Accept?
+K-2 Collision: free placement vs customers walking. Fix: grid with fixed seats. Accept?
+```
+
+Keep it to the 3–5 concerns that matter most. Send the critique as its own message; it never shares a message with a question round. Accepted and rejected items both become `DEC-n` rows with source `critique`.
 
 ## Phase 3: Fill gaps
 
@@ -45,6 +50,7 @@ Round 1: a few questions before I draft the GDD. Answer like "1A 2C", or in your
 
 - Each question has 2–4 concrete options, then a last "Other" option.
 - Exactly one option is **(Recommended)**, with a reason of a few words.
+- A round holds at most 5 questions; a sixth waits for the next round.
 - Questions that depend on an unanswered one wait for the next round.
 - When the harness offers a structured question tool (clickable multiple-choice cards), ask the round through it: respect its limits on questions and options, put the recommended option first, and leave out your own "Other" when the tool adds one.
 
