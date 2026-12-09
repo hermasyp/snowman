@@ -73,14 +73,18 @@ Fill [`references/GDD-TEMPLATE.md`](references/GDD-TEMPLATE.md), keeping only th
 
 - **Rules have IDs**: every design rule is one sentence with a `GD-nnn` ID, stating behaviour the player can observe ("A customer leaves after waiting 30 s"). Data formats, file layouts, and code structure belong in section 8, not in rules. Every keyword a content table uses (a status, a card type) is defined by a rule.
 - **Sourced values**: tag every number, timeframe, price, rate, and engine version at its first use: `[user]`, `[code: <path>]` (always with the path), or `(A-n)`. Every `(A-n)` points to an assumption row that states the value. In a table, a tag in the column header or caption covers the column. A derived number (an average, a total) shows how it was derived the first time it appears.
-- **Pillars that bite**: for each pillar, name the degenerate strategy that would break it (mashing, turtling, idling, buying one thing only) and show with the rules' numbers that it loses.
+- **Pillars that bite**: for each pillar, name the degenerate strategy that would break it (mashing, turtling, idling, buying one thing only), take its best case, and show with the rules' numbers that it earns clearly less than intended play: at most about 70%, stated as an assumption.
+- **Choices that matter**: for each choice a rule offers (a role, a route, a reward), show with numbers one situation where each option wins, or label the choice cosmetic.
 - **Data as tables**: content (items, menus, upgrades, customer types) goes in tables with a stable key per row, so it can become JSON or engine resources without reinterpretation. Every reward rule can be filled at every unlock stage, starting from the first session: for each tier or rarity it can roll, enough entries for the offer size after owned and duplicate items are removed, plus a stated fallback for an empty tier. A rule that rewards each of something (each regular, each boss) has a row for each one.
-- **Economy that pays off**: whenever section 4 lists a currency with a sink, fill the balancing check in 4.1:
-  - Declare one **capacity model** as an assumption row: throughput is the slowest step's rate, and customers are lost above a stated load (for example 85%).
-  - The **worked check** sums every income source in the table, and MVP pacing uses only MVP sources.
-  - Each purchase's **payoff** is its marginal income (income with it minus income without it, under that model) minus its running costs, against its price plus any prerequisite it needs; state the sessions to break even. A hire or machine is at least as fast as what it replaces, or the freed player time is shown being used.
-  - Demand that rises because of a purchase is a design choice for the critique, not a payoff.
-  - The player has at least one way to raise income besides playing longer. Specify a small simulation script (its inputs, outputs, and the question it answers) for the implementation to build before tuning.
+- **Economy that pays off**: whenever section 4 lists a currency with a sink, fill the balancing check in 4.1. Which checks apply depends on what drives income:
+  - **Throughput economies** (income depends on customers served or units produced, as in management and tycoon games):
+    - Declare one **capacity model** as an assumption row: throughput is the slowest step's rate, and customers are lost above a stated load (for example 85%). Each step time is the sum of the rule durations it spans (seat time = wait + prep + serve + eat), shown once.
+    - The **worked check** sums every income source in the table, one-time rewards included on the session they arrive, and MVP pacing uses only MVP sources.
+    - Each purchase's **payoff** follows the worked check's buy order: income with it minus income without it, measured against the state just before the purchase, minus running costs, against its price plus any prerequisite; state the sessions to break even. Purchases that relieve the same customers are shown as one bundle, so their payoffs never add up to more than the bundle's gain. A hire or machine is at least as fast as what it replaces, or the freed player time is shown being used.
+    - Demand that rises because of a purchase is a design choice for the critique, not a payoff.
+    - The player has at least one way to raise income besides playing longer.
+  - **Other economies** (in-run gold, meta-progression, character power, as in deckbuilders, roguelikes, and RPGs): show that each shop visit forces a choice (gold per visit buys less than the stock on offer) and that no purchase dominates; that player power keeps pace with enemy health per act and damage taken with healing; and, for a meta currency, the hours to buy everything and what the player does after. Purchases that add variety rather than power need no payoff; say so.
+  - Either way, specify a small simulation script (its inputs, outputs, and the question it answers) for the implementation to build before tuning.
 - **Free assets first**: art and audio sources favour free or open-licence packs; every source names its licence.
 - Fixed vocabulary stays in English: headings, ID prefixes, table headers, enumerated values. Everything else is in the user's language.
 
@@ -94,7 +98,7 @@ Run [`references/QUALITY-CHECKLIST.md`](references/QUALITY-CHECKLIST.md) against
 
 ## 6. Save
 
-Write to `docs/gdd/<slug>-gdd.md` (creating `docs/gdd/` if needed), where `<slug>` is the kebab-case game name. If the file exists, ask the user whether to update it or write a new file; existing GDDs change only on their answer.
+Write to `docs/gdd/<slug>-gdd.md` (creating `docs/gdd/` if needed), where `<slug>` is the kebab-case game name. Write only this file: no backups or scratch copies, since the Changelog and version control keep the history. If the file exists, ask the user whether to update it or write a new file; existing GDDs change only on their answer.
 
 **Updating** an existing GDD:
 

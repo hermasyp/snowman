@@ -49,7 +49,7 @@ Sections outside the mode are left out; keep the original numbers for the ones y
 
 - **P-1:** <pillar>: <what it means in one line>
 
-**Pillar check:** <for each pillar, the degenerate strategy that would break it (mashing, idling, buying one thing only) and the rule and numbers that make it lose>
+**Pillar check:** <for each pillar, the degenerate strategy that would break it (mashing, idling, buying one thing only), its best case, and the rule and numbers showing it earns at most about 70% of intended play>
 
 **Concept options** (Concept GDD only, replacing the vision and pillars):
 
@@ -99,10 +99,13 @@ Sections outside the mode are left out; keep the original numbers for the ones y
 
 > For simulation, tycoon, and management games. Fill the targets, then specify the simulation script the implementation builds first.
 
-- **Capacity model:** <throughput is the slowest step's rate; customers are lost above <load>% (A-n)>
+> Throughput economies (income from customers served or units produced) fill the capacity model and payoff lines. Other economies (in-run gold, meta-progression, character power) replace them with the three "Other economies" lines.
+
+- **Capacity model:** <throughput is the slowest step's rate; customers are lost above <load>% (A-n). Each step time is the sum of the rule durations it spans, shown once.>
 - **Target pacing:** <time to first upgrade, time to unlock the next tier, coins per minute at each stage, with tags>
-- **Worked check:** <income per session at each stage, summing every source in the table (MVP sources only), and when each purchase becomes affordable>
-- **Payoff:** <for each purchase with a gameplay effect: income with it minus income without it under the capacity model, minus running costs, against its price plus prerequisites; sessions to break even. A purchase that relieves nothing, or that pays off only because it raises demand, is redesigned or moved to Later.>
+- **Worked check:** <income per session at each stage, summing every source in the table (MVP sources only, one-time rewards on the session they arrive), and when each purchase becomes affordable>
+- **Payoff:** <in the worked check's buy order, for each purchase with a gameplay effect: income with it minus income without it, against the state just before the purchase, minus running costs, against its price plus prerequisites; sessions to break even. Purchases that relieve the same customers form one bundle. A purchase that relieves nothing, or that pays off only because it raises demand, is redesigned or moved to Later.>
+- **Other economies:** <shop choice: gold per visit vs the stock on offer, and why no purchase dominates>; <power curve: player damage vs enemy health per act, damage taken vs healing>; <meta currency: hours to buy everything, and what the player does after; variety-only purchases need no payoff>
 - **Simulation script:** inputs <prices, costs, customer rate, service time, session length>, outputs <coins over time, time to each unlock, idle time>, question it answers <"Can a player afford the second counter within 10 minutes (A-n)?">
 
 ## 5. Content & Data

@@ -15,7 +15,9 @@ Run every item against the draft in step 5 of `write-gdd`. Items about sections 
 - [ ] The file is within its mode's length range, or the extra length is rules, worked checks, and MVP content rather than prose.
 - [ ] The vision is three sentences, and there are 2–4 pillars (Micro: one).
 - [ ] Every MVP feature serves at least one pillar.
-- [ ] For each pillar, the degenerate strategy that would break it (mashing, turtling, idling, buying one thing only) is named, and the rules' numbers show it loses.
+- [ ] For each pillar, the degenerate strategy that would break it (mashing, turtling, idling, buying one thing only) is named, its best case is computed, and it earns at most about 70% of intended play.
+- [ ] Every choice a rule offers has a situation, shown with numbers, where each option wins, or is labelled cosmetic.
+- [ ] Only the GDD file was written: no backups or scratch copies.
 
 ## Rules and IDs
 
@@ -41,13 +43,16 @@ Run every item against the draft in step 5 of `write-gdd`. Items about sections 
 
 ## Economy (when section 4 lists a currency with a sink)
 
+The capacity, payoff, hire-speed, and income-lever items apply to throughput economies (income from customers served or units produced). Other economies (in-run gold, meta-progression, character power) use the *Other economies* item instead.
+
 - [ ] Every currency has at least one source and one sink, and the table gives amounts and costs with tags.
-- [ ] 4.1 declares one capacity model (throughput is the slowest step's rate; customers are lost above a stated load) as an assumption row, and every payoff uses it.
-- [ ] The worked check computes income per session at each stage by summing every source in the table, using only MVP sources for MVP pacing; the first purchase is affordable within the target time.
-- [ ] Every purchase with a gameplay effect pays off as marginal income (with it minus without it) minus running costs, against its price plus any prerequisite, with the sessions to break even. A purchase that lowers income, relieves nothing, or pays off only because it raises demand is redesigned or moved to Later.
+- [ ] 4.1 declares one capacity model (throughput is the slowest step's rate; customers are lost above a stated load) as an assumption row, and every payoff uses it; each step time equals the sum of the rule durations it spans.
+- [ ] The worked check computes income per session at each stage by summing every source in the table (one-time rewards on the session they arrive; leaving a source out fails), using only MVP sources for MVP pacing; the first purchase is affordable within the target time.
+- [ ] Every purchase with a gameplay effect pays off as marginal income (with it minus without it, against the state just before it in the buy order) minus running costs, against its price plus any prerequisite, with the sessions to break even. Purchases that relieve the same customers form one bundle whose payoffs do not add up to more than its gain. A purchase that lowers income, relieves nothing, or pays off only because it raises demand is redesigned or moved to Later.
 - [ ] A hire or machine is at least as fast as what it replaces, or the freed player time is shown being used.
 - [ ] The player has at least one income lever besides playing longer.
 - [ ] No currency piles up with nothing left to buy before the MVP's content runs out, or the pile-up is an Open Question.
+- [ ] *Other economies:* each shop visit forces a choice (gold per visit buys less than the stock on offer) and no purchase dominates; player power keeps pace with enemy health per act, and damage taken with healing; a meta currency states the hours to buy everything and what follows. Variety-only purchases are marked as needing no payoff.
 - [ ] The simulation script is specified with its inputs, outputs, and the question it answers.
 - [ ] *Full, when present:* the business model (paid, free-to-play, or both) is stated; rating gains and losses do not inflate at a 50% win rate; a battle pass completes in its season with the stated XP; PvP simulation includes a human attacker against the bot, not only bot against bot.
 
